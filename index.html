@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Elviro Tv streaming on Smart TV, Fire Stick, Android, iPhone, PC and Mac. 10,000+ live channels, VOD in HD/4K, fast activation and WhatsApp support.">
+<meta name="theme-color" content="#06080f">
+<link rel="icon" href="assets/elviro-logo.jpg">
+<meta property="og:title" content="Elviro Tv — Watch Live TV, Movies &amp; Series Anywhere">
+<meta property="og:description" content="HD/4K streaming on every screen. Fast activation and 24/7 WhatsApp support. Flexible 1 to 24 month plans.">
+<meta property="og:image" content="assets/img-faa921c6.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<title>Elviro Tv | Streaming</title>
+<style>
+:root{--bg:#06080f;--panel:#0f1626;--line:#ffffff17;--ink:#f6f8ff;--mute:#9fadc7;--cyan:#09d6ed;--blue:#2878ff;--purple:#8057ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.gradient{background:linear-gradient(100deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+#catalogue h2{margin-bottom:20px}
+.avis-cta{text-align:center;margin-top:14px}
+.wrap{width:min(1120px,92%);margin:auto}
+header{position:fixed;top:0;left:0;right:0;z-index:20;padding-top:env(safe-area-inset-top,0px);background:#06080ff2;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{height:68px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:2px}
+.brand img{width:50px;height:40px;border-radius:8px;object-fit:contain;background:#020612}
+.links{display:flex;gap:26px;color:var(--mute);font-size:14px}
+.links a:hover{color:var(--cyan)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 24px;border-radius:8px;background:#fff;color:#06080f;font-weight:800;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.grad{background:linear-gradient(100deg,var(--blue),var(--cyan))}
+.btn.ghost{background:#ffffff1f;color:var(--ink)}
+/* hero */
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;padding:120px 0 64px;background:radial-gradient(ellipse at 75% 20%,#2a3f9a99,transparent 55%),radial-gradient(ellipse at 20% 80%,#0a7d8c66,transparent 50%),linear-gradient(#0b1230,var(--bg))}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:160px;background:linear-gradient(transparent,var(--bg))}
+.hero .wrap{position:relative;z-index:1}
+.tagline{color:var(--cyan);font-weight:800;letter-spacing:2px;font-size:12px;text-transform:uppercase}
+.hero h1{font-size:clamp(40px,8vw,78px);line-height:1.02;margin:14px 0;max-width:12ch}
+.hero p{color:#c9d3e6;max-width:520px;font-size:18px}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;color:var(--mute);font-size:13px}
+.meta span{border:1px solid var(--line);padding:3px 10px;border-radius:4px}
+/* rails */
+section{padding:44px 0}
+h2{font-size:clamp(22px,3vw,30px);margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 20px}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin:0 calc(-4 * 100% / 92);padding:0 calc(4 * 100% / 92) 12px;scroll-padding-left:calc(4 * 100% / 92)}@media(min-width:1220px){.rail{margin:0;padding:0 0 12px;scroll-padding-left:0}}
+.tile{position:relative;flex:0 0 clamp(150px,38vw,210px);aspect-ratio:2/3;border-radius:12px;scroll-snap-align:start;display:flex;align-items:flex-end;padding:14px;font-weight:800;border:1px solid var(--line)}
+.tile:nth-child(5n+1){background:linear-gradient(160deg,#2878ff,#0c1b4d)}
+.tile:nth-child(5n+2){background:linear-gradient(160deg,#8057ff,#1c1048)}
+.tile:nth-child(5n+3){background:linear-gradient(160deg,#09d6ed,#073a48)}
+.tile:nth-child(5n+4){background:linear-gradient(160deg,#e0457b,#3d0f25)}
+.tile:nth-child(5n+5){background:linear-gradient(160deg,#f5a524,#47300a)}
+.tile svg{position:absolute;top:22%;left:50%;width:44%;transform:translateX(-50%);opacity:.92;filter:drop-shadow(0 6px 14px #0006)}.tile span{position:relative}
+.tile.film,.tile.film:nth-child(n){overflow:hidden;background:#000;border-color:#000;padding:0}
+.tile.film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:0}
+.tile.film svg{display:none}
+.tile.film.no-img svg{display:block;top:50%;transform:translate(-50%,-50%);z-index:1;opacity:.85}
+.feat{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.feat li{display:flex;align-items:center;gap:18px;background:#0b0f19;border:1px solid var(--line);border-radius:26px;padding:20px 22px}
+.fi{flex:0 0 56px;height:56px;border-radius:16px;background:#ffffff0d;display:grid;place-items:center;color:var(--cyan)}
+.fi svg{width:28px;height:28px}
+.feat b{font-size:17px}
+@media(min-width:760px){.feat{grid-template-columns:repeat(2,1fr)}}
+/* devices */
+.marq{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab;-webkit-user-select:none;user-select:none;margin:0 calc(-4 * 100% / 92);-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.track{display:flex;width:max-content;margin:0;padding:4px 0;list-style:none}
+.marq::-webkit-scrollbar{display:none}.marq.drag{cursor:grabbing}.cl img{-webkit-user-drag:none;pointer-events:none}
+.chip{display:flex;align-items:center;gap:14px;height:58px;margin-right:12px;padding:0 26px 0 20px;border-radius:999px;background:#121212;border:1px solid #ffffff1f;color:#e9e9e9;font-size:17px;font-weight:500;white-space:nowrap}
+.cl{display:flex;align-items:center;justify-content:center;min-width:34px;height:30px}
+.cl img{width:auto;height:auto;max-width:54px;max-height:28px}
+.cl svg{height:22px;width:auto}
+@media(min-width:1220px){.marq{margin:0}}
+@media(prefers-reduced-motion:reduce){.marq{-webkit-mask-image:none;mask-image:none}.chip.dup{display:none}}
+
+.dv{display:flex;align-items:center;justify-content:center;height:30px}.dv svg{height:26px;width:auto}.dv img{height:28px;width:auto;max-width:46px;object-fit:contain}
+
+.devs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0;list-style:none;margin:0}@media(min-width:760px){.devs{grid-template-columns:repeat(8,1fr)}}
+.devs li{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 6px;font-weight:600;font-size:12px;text-align:center}
+.devs svg{width:38px;height:38px;color:var(--cyan)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:0;margin:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.steps li:before{content:counter(s);display:block;font-size:34px;font-weight:900;color:var(--cyan);line-height:1}
+.steps b{display:block;margin:8px 0 2px}
+.steps span{color:var(--mute);font-size:15px}
+/* pricing */
+.pricing{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column}
+.badge{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:1px;color:var(--cyan);background:#09d6ed1c;padding:4px 10px;border-radius:99px;margin-bottom:8px}
+.plan h3{margin:0;font-size:18px}
+.price{font-size:34px;font-weight:900;margin:8px 0}
+.plan ul{list-style:none;padding:0;margin:0 0 16px;color:var(--mute);font-size:14px;flex:1}
+.plan li{padding:4px 0}
+.plan li:before{content:"✓";color:var(--cyan);margin-right:8px;font-weight:900}
+.plan .btn{width:100%}
+/* faq */
+.faq{max-width:800px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:10px 0}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--mute);margin:10px 0 0}
+/* cta + footer */
+.cta{background:linear-gradient(110deg,#123c75,#0b6677);border-radius:22px;padding:44px 24px;text-align:center}
+.cta h2{font-size:32px}
+.cta p{color:#d1e8f5;margin:0 0 20px}
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mute);font-size:13px}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot a:hover{color:var(--cyan)}
+.wa{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px #0009;transition:transform .2s}
+.wa:hover{transform:scale(1.08)}
+.wa svg{width:34px;height:34px}
+.wa:before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:wap 2.2s ease-out infinite}
+@keyframes wap{from{transform:scale(1);opacity:.7}to{transform:scale(1.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){.wa:before{animation:none}}
+a,summary,.devs li,.feat li{-webkit-tap-highlight-color:transparent}
+.btn:active,.btn.grad:active,.btn.ghost:active{background:#1a5fd6;color:#fff;transform:scale(.96)}
+.tile:active{filter:brightness(1.35);transform:scale(.96);border-color:#fff}
+.plan:active,.devs li:active,.feat li:active{border-color:#2878ff;background:#2878ff33;transform:scale(.98)}
+.links a:active{color:#2878ff}
+summary:active{color:#2878ff}
+.wa:active{background:#2878ff;transform:scale(.92)}
+.right{display:flex;align-items:center;gap:8px}
+.burger{display:none;width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:var(--mute);cursor:pointer;place-items:center}
+.burger svg{width:26px;height:26px}
+.burger:active{color:#2878ff}
+.drop{position:absolute;top:calc(100% - 6px);right:4vw;min-width:240px;background:#0a0c12;border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px #000a;padding:8px 0;overflow:hidden}
+.drop[hidden]{display:none}
+.drop a{display:block;padding:15px 24px;font-size:17px}
+.drop a:active{background:#2878ff33;color:#fff}
+.packs{display:grid;grid-template-columns:1fr;gap:34px;margin-top:30px;max-width:460px;margin-left:auto;margin-right:auto}
+.plx .pack{cursor:default;display:block;text-align:center;padding:20px 10px 16px;border-width:1px;border-radius:18px}
+.plx .pk-name{font-size:20px;font-weight:800;text-transform:capitalize;margin-bottom:6px}
+.plx .pk-price{font-size:44px;font-weight:900;line-height:1.1;text-align:center;margin:0}
+.plx .pk-price sup{font-size:.45em;top:.35em;color:#ffd60a;margin-right:4px}
+.plx .pk-price small{font-size:16px;font-weight:500;color:var(--mute);margin-left:3px}
+.plx .pk-m{font-size:13px;margin-top:6px;text-align:center;color:var(--mute)}
+.plx .detail{margin-top:10px}
+.plx .pack-old{}
+.plx .pack:active{transform:none;background:var(--panel);border-color:#2a3350}
+.plx .detail{margin-top:14px;padding:22px 18px;border-radius:22px;border-width:1px;border-color:#2a3350}
+.plx .btn.trial{display:flex;align-items:center;justify-content:center;background:linear-gradient(100deg,var(--blue),var(--cyan));color:#06080f;font-weight:700;border:0}.plx .btn.trial:hover{filter:brightness(1.1)}.plx .d-price{font-size:17px;font-weight:700;margin:0 0 16px}.plx .d-tag{min-height:2.7em;margin-bottom:6px}
+.pack{position:relative;background:var(--panel);border:2px solid #2a3350;border-radius:22px;padding:22px 8px 16px;text-align:center;color:var(--ink);font:inherit;cursor:pointer;transition:.15s;-webkit-tap-highlight-color:transparent}
+.pack[aria-pressed="true"]{border-color:#2878ff;background:#12203f}
+.pack:active{border-color:#2878ff;background:#2878ff33;transform:scale(.98)}
+.pk-name{display:block;font-size:22px;font-weight:800}
+.pk-save{display:inline-block;margin:8px 0;background:#10301f;color:#4ade80;font-weight:800;font-size:13px;padding:5px 12px;border-radius:8px}
+.pk-price{display:block;font-size:34px;font-weight:900;line-height:1.15}
+.pk-price sup{font-size:.5em;vertical-align:top;position:relative;top:.1em;margin-right:2px}
+.pk-m{display:block;color:var(--mute);font-size:14px}
+.pk-flag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:#2878ff;color:#fff;font-size:11px;font-weight:800;letter-spacing:.5px;padding:3px 12px;border-radius:99px;white-space:nowrap}
+.detail{margin-top:28px;border:2px solid #2878ff;border-radius:28px;padding:26px 22px;background:#0b1224}
+.detail h3{font-size:34px;margin:0}
+.d-tag{margin:4px 0 14px;color:var(--mute)}
+.d-price{font-size:30px;font-weight:900;margin:0 0 16px}
+.d-price small{font-size:15px;font-weight:500;color:var(--mute)}
+.detail .btn{width:100%;padding:16px;font-size:17px}
+.inc{margin:24px 0 8px;font-size:13px;letter-spacing:2px;color:var(--mute);font-weight:800;text-transform:uppercase;border-top:1px solid var(--line);padding-top:20px}
+.detail ul{list-style:none;margin:0;padding:0}
+.detail li{padding:8px 0 8px 32px;position:relative;color:var(--mute)}
+.detail li:before{content:"✓";position:absolute;left:0;color:#4ade80;font-weight:900}
+@media(min-width:760px){.packs{grid-template-columns:repeat(5,1fr);max-width:none;gap:16px}.plx .detail{padding:20px 14px}.plx .detail .btn{font-size:15px;padding:14px 8px}}
+.rv{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-4 * 100% / 92);padding:6px calc(4 * 100% / 92) 14px;scroll-padding-left:calc(4 * 100% / 92);scrollbar-width:none;cursor:grab;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.rv::-webkit-scrollbar{display:none}.rv.drag{cursor:grabbing;scroll-snap-type:none}
+.rc{flex:0 0 min(84vw,400px);scroll-snap-align:start;background:#0b0c10;border:1px solid #ffffff1f;border-radius:24px;padding:24px;display:flex;flex-direction:column}
+.rc-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.stars{display:flex;gap:5px}
+.st{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:#ffffff1f}
+.st.on{background:linear-gradient(135deg,#2878ff,#09d6ed)}
+.st svg{width:16px;height:16px;fill:#fff}
+.rc-date{color:var(--mute);font-size:13px}
+.rc h3{font-size:19px;margin:18px 0 8px}
+.rc p{color:var(--mute);margin:0 0 20px;flex:1;line-height:1.7}
+.rc b{font-size:16px}
+@media(min-width:1220px){.rv{margin:0;padding-left:0;padding-right:0}}
+.rc-foot{display:flex;align-items:center;gap:14px;margin-top:auto}
+.av{flex:0 0 48px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;overflow:hidden}
+.av svg,.av img{width:100%;height:100%;display:block;object-fit:cover}
+.who b{display:block;font-size:16px}.who small{color:var(--mute);font-size:14px}
+.rc p.q{font-style:italic;margin:18px 0 22px}
+.hero{overflow:hidden}
+.hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;z-index:0;opacity:.45;pointer-events:none;-webkit-mask-image:radial-gradient(circle at center,#000 35%,transparent 72%);mask-image:radial-gradient(circle at center,#000 35%,transparent 72%);transition:opacity .6s ease}
+.hero.vid-on .bgimg{opacity:0}
+.bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:0;transition:opacity .5s ease}
+.bgv.on{opacity:.35}
+.hero:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,#06080fd9 0%,#06080f85 70%,#06080f50 100%),linear-gradient(180deg,#06080fe6 0%,#06080fa6 45%,#06080ff5 100%)}
+.hero h1,.hero p,.hero .tagline{text-shadow:0 2px 20px #000d,0 1px 3px #000b}
+.hero p{color:#eef3fb}
+.hero .meta span{background:#06080fb8;color:#e1e9f5;border-color:#ffffff40}
+.hero .btn.ghost{background:#06080fcc;border:1px solid #ffffff55;color:#fff}
+@media(prefers-reduced-motion:reduce){.bgv{display:none}}
+.rail .tile.pic{background:linear-gradient(180deg,#0000 45%,#000000d0 100%),url(assets/img-5c859302.jpg) center/cover no-repeat}
+.rail .tile.pic svg{display:none}
+.rail .tile.pic2{background:linear-gradient(180deg,#0000 45%,#000000d0 100%),url(assets/img-24c0d031.jpg) center/cover no-repeat}
+.rail .tile.pic2 svg{display:none}
+.rail .tile.pic3{background:linear-gradient(180deg,#0000 45%,#000000d0 100%),url(assets/img-920b4386.jpg) center/cover no-repeat}
+.rail .tile.pic3 svg{display:none}
+.rail .tile.pic4{background:linear-gradient(180deg,#0000 45%,#000000d0 100%),url(assets/img-ce6d87e7.jpg) center/cover no-repeat}
+.rail .tile.pic4 svg{display:none}
+.rail .tile.pic5{background:linear-gradient(180deg,#0000 45%,#000000d0 100%),url(assets/img-7408484d.jpg) center/cover no-repeat}
+.rail .tile.pic5 svg{display:none}
+.rail .tile.pic6{background:linear-gradient(180deg,#0000 45%,#000000d0 100%),url(assets/img-04d13638.jpg) center/cover no-repeat}
+.rail .tile.pic7{background:linear-gradient(180deg,#0000 45%,#000000d0 100%),url(assets/img-201a8742.jpg) center/cover no-repeat}
+
+
+
+
+
+.rail,.marq,.rv{scrollbar-width:none;-ms-overflow-style:none}
+.rail::-webkit-scrollbar,.marq::-webkit-scrollbar,.rv::-webkit-scrollbar{display:none;height:0}
+.fi{background:linear-gradient(135deg,#2878ff40,#09d6ed26)}
+.fd{display:block;color:var(--mute);font-size:14px;line-height:1.45;margin-top:3px;font-weight:400}
+.feat li{transition:border-color .2s,transform .2s}
+@media(hover:hover){.feat li:hover{border-color:#2878ff80;transform:translateY(-2px)}}
+@media(max-width:980px){.pricing{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.links{display:none}.burger{display:inline-grid}.nav-cta{padding:10px 14px;font-size:14px}
+.brand{letter-spacing:2px}.brand span{font-size:16px}.steps{grid-template-columns:1fr}.hero{min-height:80vh}.pricing{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.tools{display:flex;align-items:center;gap:4px;margin-right:4px}
+.dd{position:relative}
+.dd-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:40px;height:40px;padding:0 10px;border:0;border-radius:10px;background:transparent;color:var(--mute);font-weight:600;font-size:15px;line-height:1;font-family:inherit;cursor:pointer}
+.dd-btn:hover,.dd-btn[aria-expanded="true"]{color:#fff;background:#ffffff12}
+.dd-btn svg{width:20px;height:20px}
+.dd-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:170px;padding:6px;border:1px solid var(--line);border-radius:12px;background:#0b0f17;box-shadow:0 14px 40px #000a;z-index:30}
+.dd-menu[hidden]{display:none}
+.dd-item{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:0;border-radius:8px;background:transparent;color:#e8ecf4;font-weight:500;font-size:15px;line-height:1.2;font-family:inherit;text-align:left;cursor:pointer;white-space:nowrap}
+.dd-item:hover:not(:disabled){background:#ffffff12}
+.dd-item .cd{width:26px;color:var(--mute);font-size:12px;font-weight:600}
+.dd-item .ok{margin-left:auto;color:#2878ff;visibility:hidden}
+.dd-item[aria-checked="true"] .ok{visibility:visible}
+.dd-item:disabled{color:#6b7385;cursor:default}
+.dd-item .soon{margin-left:auto;font-size:11px;color:#6b7385}
+.hdcta{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:10px;background:linear-gradient(100deg,var(--blue),var(--cyan));color:#06080f;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;margin-left:6px}
+.hdcta:hover{filter:brightness(1.1)}
+@media(max-width:480px){.hdcta{height:34px;padding:0 9px;font-size:11.5px;margin-left:0}.tools{margin-right:0;gap:0}.dd-btn{min-width:32px;padding:0 4px}.brand span{white-space:nowrap;font-size:13px;letter-spacing:.08em}.burger{width:38px}.right{gap:0}}
+
+.packs{border:1px solid rgba(80,160,255,.35);border-radius:24px;padding:20px;background:linear-gradient(180deg,rgba(40,120,255,.07),rgba(0,0,0,0));box-shadow:0 0 0 1px rgba(0,229,255,.06),0 18px 50px rgba(0,0,0,.35);box-sizing:border-box}
+@media(min-width:760px){.packs{padding:26px}}
+.trust{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:1000px;margin:6px auto 26px}
+@media(min-width:760px){.trust{grid-template-columns:repeat(4,1fr)}}
+.trust div{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);border-radius:14px;padding:14px 10px;text-align:center;font-size:13.5px;line-height:1.35;color:#cfd8e8}
+.trust b{display:block;font-size:22px;margin-bottom:4px;background:linear-gradient(100deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.chats-h{text-align:center;margin-bottom:26px}
+.chats-h small{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--cyan);margin-bottom:8px}
+.chats-h h2{margin:0}
+.chats{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4vw 14px;margin:0 -4vw;scrollbar-width:none}
+.chats::-webkit-scrollbar{display:none}
+.phone{flex:0 0 250px;scroll-snap-align:center;border:4px solid #14181f;border-radius:30px;background:#e6ded6;overflow:hidden;box-shadow:0 0 0 1px #2a313c,0 14px 40px rgba(0,0,0,.45);position:relative;display:flex;flex-direction:column;height:450px}
+.phone .ph-top{background:#0b5d52;height:62px;flex:none;display:flex;align-items:flex-end;gap:9px;padding:0 12px 9px}
+.phone .ph-top:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:84px;height:16px;background:#14181f;border-radius:0 0 12px 12px}
+.phone .ic{margin-left:auto;display:flex;gap:14px;align-items:center;padding-bottom:3px}.phone .ic svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.phone .av{width:30px;height:30px;border-radius:50%;background:#ffffff33;flex:none}
+.phone .ln{height:7px;border-radius:4px;background:#ffffff40;width:70px}
+.phone .chat{flex:1;position:relative;overflow:hidden}
+.phone .chat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.phone .ph-bot{height:38px;flex:none;background:#f0f0f0;display:flex;align-items:center;gap:7px;padding:0 10px}
+.phone .ph-bot i{flex:1;height:22px;border-radius:12px;background:#fff}
+.phone .ph-bot b{width:26px;height:26px;border-radius:50%;background:#0b5d52;display:grid;place-items:center}.phone .ph-bot b svg{width:14px;height:14px;fill:#fff}
+@media(min-width:1400px){#chats .wrap{width:min(1560px,96%)}}
+
+.phone .nm{font:700 13px/1.1 Inter,system-ui,sans-serif;color:#fff}
+.phone .nm small{display:block;font-weight:500;font-size:10px;opacity:.75;margin-top:3px}
+.phone .av.ini{display:grid;place-items:center;font:700 13px Inter,system-ui,sans-serif;color:#fff;background:#2878ff}
+.phone .msgs{position:absolute;inset:0;padding:10px 7px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.phone .b{max-width:88%;padding:7px 9px;border-radius:9px;font:12.5px/1.32 Inter,system-ui,sans-serif;color:#1c2a2a;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.phone .b.c{background:#fff;align-self:flex-start;border-top-left-radius:2px}
+.phone .b.n{background:#d9fdd3;align-self:flex-end;border-top-right-radius:2px}
+.phone .tk{display:block;text-align:right;height:9px;margin-top:1px;line-height:0}.phone .tk svg{width:12px;height:8px;fill:none;stroke:#34a7ea;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+.chats{display:block;overflow:hidden;margin:0;padding:6px 0 14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.chats .trk{display:flex;gap:14px;width:max-content;animation:chm 60s linear infinite}
+.chats:hover .trk,.chats:focus-within .trk{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.chats{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.chats .trk{animation:none}.chats .cph[aria-hidden="true"]{display:none}}
+@keyframes chm{to{transform:translateX(calc(-50% - 7px))}}
+.phone .tk em{font:normal 9px/1 Inter,system-ui,sans-serif;color:#7a8a88;margin-right:3px;vertical-align:top;position:relative;top:-1px}
+.phone .tk svg{vertical-align:top}
+
+.chats-h2{text-align:center;margin-bottom:30px}
+.chats-h2 .pill{display:inline-block;background:linear-gradient(100deg,var(--blue),var(--cyan));color:#04101f;font-weight:800;font-size:15px;padding:5px 16px;border-radius:999px;margin-bottom:6px}
+.chats-h2 .ttl{display:flex;align-items:center;justify-content:center;gap:14px}
+.chats-h2 h2{margin:0;font-size:clamp(26px,5vw,46px);font-weight:800;letter-spacing:-.01em}
+.chats-h2 h2 .g{background:linear-gradient(100deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.chats-h2 .spk{width:clamp(26px,4vw,44px);height:clamp(26px,4vw,44px);fill:none;stroke:var(--cyan);stroke-width:3.4;stroke-linecap:round;flex:none}
+@media(max-width:560px){.chats-h2 .spk{display:none}}
+.cph{flex:0 0 262px;height:480px;border:5px solid #1a1f27;border-radius:36px;background:#e8e0d6;overflow:hidden;display:flex;flex-direction:column;position:relative;box-shadow:0 0 0 1px #2c3440,0 16px 44px rgba(0,0,0,.5)}
+.cph-top{flex:none;background:#0d5c50;height:74px;display:flex;align-items:flex-end;gap:9px;padding:0 12px 10px;position:relative}
+.cph-notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:104px;height:20px;background:#1a1f27;border-radius:0 0 14px 14px}
+.cph-notch:before{content:"";position:absolute;left:50%;top:7px;width:30px;height:4px;border-radius:2px;background:#3a424d;transform:translateX(-62%)}
+.cph-notch:after{content:"";position:absolute;right:16px;top:6px;width:6px;height:6px;border-radius:50%;background:#2d3540}
+.cph-av{width:42px;height:42px;border-radius:50%;overflow:hidden;flex:none;background:#cfe7e2}
+.cph-av svg{display:block;width:100%;height:100%}
+.cph-nm{font:800 15px/1.1 Inter,system-ui,sans-serif;color:#fff;letter-spacing:-.01em}
+.cph-nm small{display:block;font-weight:500;font-size:11px;opacity:.85;margin-top:3px;letter-spacing:0}
+.cph-ic{margin-left:auto;display:flex;gap:14px;padding-bottom:5px}
+.cph-ic svg{width:22px;height:22px;fill:#fff;stroke:#fff;stroke-width:1.2;stroke-linejoin:round}
+.cph-ic svg:first-child rect{fill:#fff}
+.cph-chat{flex:1;padding:12px 9px;display:flex;flex-direction:column;gap:9px;overflow:hidden}
+.cb{max-width:86%;padding:8px 11px 6px;border-radius:12px;font:14px/1.28 Inter,system-ui,sans-serif;color:#1d2b2b;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.cb.c{background:#fffdfa;align-self:flex-start}
+.cb.n{background:#d8f6c8;align-self:flex-end}
+.cb .tm{display:flex;justify-content:flex-end;align-items:center;gap:3px;margin-top:3px;height:11px}
+.cb .tm em{font:normal 10px/1 Inter,system-ui,sans-serif;color:#596665}
+.cb .tm .tk{width:15px;height:10px;fill:none;stroke:#31a8e6;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cph-in{flex:none;margin:0 9px 10px;height:44px;border-radius:24px;background:#f7f5f1;display:flex;align-items:center;gap:8px;padding:0 5px 0 12px;font:13px Inter,system-ui,sans-serif;color:#8a9493}
+.cph-in .sm{width:20px;height:20px;fill:none;stroke:#8a9493;stroke-width:1.7;stroke-linecap:round}
+.cph-in span{flex:1;white-space:nowrap;overflow:hidden}
+.cph-in b{width:34px;height:34px;border-radius:50%;background:#0d5c50;display:grid;place-items:center}
+.cph-in b svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+.cph-in b svg rect{fill:#fff}
+
+#chats{position:relative;overflow:hidden}
+#chats .wrap{position:relative}
+.chats-h2{position:relative}
+.pillrow{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:8px}
+.pillrow .stars{display:flex;gap:2px}
+.pillrow .stars svg{width:clamp(14px,2.2vw,26px);height:clamp(14px,2.2vw,26px);fill:#f6b81a;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.chats-h2 .pill{margin-bottom:0;font-size:clamp(15px,2.4vw,26px);padding:6px 26px;border:2px solid #7fe9f5}
+.tagl{font:italic 700 clamp(18px,2vw,26px)/1.15 "Segoe Script","Brush Script MT","Lucida Handwriting",cursive;color:#fff;margin:14px 0 0;position:relative;display:inline-block}
+.tagl:after{content:"";display:block;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--cyan));margin-top:6px;transform:rotate(-2deg)}
+@media(min-width:1300px){.tagl{position:absolute;right:0;top:6px;max-width:210px;text-align:left;transform:rotate(-6deg);margin:0}}
+.fbar{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 10px;max-width:1200px;margin:22px auto 0;padding:18px 8px;border-top:1px solid rgba(255,255,255,.08)}
+@media(min-width:900px){.fbar{grid-template-columns:repeat(5,1fr);gap:0}.fbar>div+div{border-left:1px solid rgba(80,170,255,.35)}}
+.fbar>div{display:flex;align-items:center;gap:12px;justify-content:center;padding:0 10px}
+.fbar svg{width:38px;height:38px;flex:none;fill:none;stroke:var(--cyan);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fbar span{font:700 15px/1.25 Inter,system-ui,sans-serif;color:#fff;max-width:130px}
+.cph{height:500px}
+.cph-top{height:98px;gap:10px}
+.cph-av{width:58px;height:58px;border:2px solid rgba(255,255,255,.55)}
+.cph-nm{font-size:16px}
+.cph-ic{padding-bottom:10px}
+
+.nrail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0 14px;scrollbar-width:none}
+.nrail::-webkit-scrollbar{display:none}
+.ncard{flex:0 0 170px;aspect-ratio:2/3;scroll-snap-align:start;border-radius:18px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;position:relative;overflow:hidden;color:#fff;text-decoration:none;background:linear-gradient(160deg,var(--a),var(--b));border:1px solid rgba(255,255,255,.12);box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.ncard:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.6));pointer-events:none}
+.ncard svg{position:absolute;top:34%;left:50%;width:64px;height:64px;transform:translate(-50%,-50%);fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.ncard em{position:absolute;top:12px;left:12px;font:800 11px Inter,system-ui,sans-serif;font-style:normal;letter-spacing:.08em;background:linear-gradient(100deg,var(--blue),var(--cyan));color:#04101f;padding:3px 9px;border-radius:999px;z-index:1}
+.ncard b,.ncard span{position:relative;z-index:1}
+.ncard b{font-size:18px}.ncard span{font-size:12px;opacity:.85}
+@media(min-width:900px){.nrail{display:grid;grid-template-columns:repeat(6,1fr)}.ncard{flex:none}}
+
+.rail{scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+.rail.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.rail.drag a{pointer-events:none}
+.railw{position:relative}
+.rbtn{position:absolute;top:calc(50% - 6px);transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(8,12,22,.82);color:#fff;display:none;place-items:center;cursor:pointer;z-index:3;padding:0;backdrop-filter:blur(6px)}
+.rbtn svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.rbtn.l{left:-10px}.rbtn.r{right:-10px}
+.rbtn:hover{background:linear-gradient(100deg,var(--blue),var(--cyan))}
+@media(hover:hover) and (min-width:760px){.rbtn{display:grid}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="brand" href="#"><img src="assets/elviro-logo.jpg" width="50" height="40" alt="Elviro Tv logo"><span>Elviro Tv</span></a>
+<div class="links"><a href="#accueil">Home</a><a href="#offres">Pricing</a><a href="#catalogue">Movies &amp; Series</a></div>
+<div class="right"><div class="tools"><div class="dd" id="ddCur"><button type="button" class="dd-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Currency"><span id="curSym">£</span></button><div class="dd-menu" role="menu" hidden><button type="button" class="dd-item" role="menuitemradio" data-cur="GBP" aria-checked="true">£ British pound<span class="ok">✓</span></button><button type="button" class="dd-item" role="menuitemradio" data-cur="EUR" aria-checked="false">€ Euro<span class="ok">✓</span></button></div></div><div class="dd" id="ddLang"><button type="button" class="dd-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9S14.600 18.400 12 21c-2.600-2.600-3.900-5.600-3.900-9S9.400 5.600 12 3z"/></svg></button><div class="dd-menu" role="menu" hidden><button type="button" class="dd-item" role="menuitemradio" data-lang="en" aria-checked="true"><span class="cd">GB</span>English<span class="ok">✓</span></button><button type="button" class="dd-item" role="menuitemradio" data-lang="fr" aria-checked="false"><span class="cd">FR</span>Français<span class="ok">✓</span></button><button type="button" class="dd-item" role="menuitemradio" data-lang="nl" aria-checked="false"><span class="cd">NL</span>Nederlands<span class="ok">✓</span></button><button type="button" class="dd-item" role="menuitemradio" data-lang="de" aria-checked="false"><span class="cd">DE</span>Deutsch<span class="ok">✓</span></button><button type="button" class="dd-item" role="menuitemradio" data-lang="el" aria-checked="false"><span class="cd">GR</span>Ελληνικά<span class="ok">✓</span></button><button type="button" class="dd-item" role="menuitemradio" data-lang="sv" aria-checked="false"><span class="cd">SE</span>Svenska<span class="ok">✓</span></button><button type="button" class="dd-item" role="menuitemradio" data-lang="no" aria-checked="false"><span class="cd">NO</span>Norsk<span class="ok">✓</span></button><button type="button" class="dd-item" role="menuitemradio" data-lang="da" aria-checked="false"><span class="cd">DK</span>Dansk<span class="ok">✓</span></button></div></div></div><a class="hdcta" href="https://wa.me/447846521616?text=Hello%20Elviro%20Tv%2C%20I%20would%20like%20to%20start%20a%20free%20trial." target="_blank" rel="noopener">Start Free Trial</a><button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+</nav></div>
+<div class="drop" id="drop" hidden><a href="#accueil">Home</a><a href="#offres">Pricing</a><a href="#catalogue">Movies &amp; Series</a></div></header>
+
+<main>
+<div class="hero" id="accueil"><img class="bgimg" src="assets/hero/fallback.jpg" alt="" aria-hidden="true" fetchpriority="high" decoding="async"><video class="bgv" muted playsinline preload="none" aria-hidden="true"></video><video class="bgv" muted playsinline preload="none" aria-hidden="true"></video><div class="wrap">
+<div class="tagline">Welcome to Elviro Tv</div>
+<h1>Watch. Anywhere.</h1>
+<p>Your entertainment on TV, phone, tablet and computer. Fast activation and support on WhatsApp.</p>
+<div class="acts"><a class="btn grad" href="#offres">See plans</a><a class="btn ghost" href="https://wa.me/447846521616?text=Hello%20Elviro%20Tv" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+<div class="meta"><span>Fast activation</span><span>WhatsApp support</span></div>
+</div></div>
+
+<section><div class="wrap"><h2>Why Elviro Tv</h2><p class="sub">The essentials at a glance.</p><ul class="feat"><li><span class="fi"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="24" height="17" rx="3"/><path d="M12 4l4 5 4-5"/></svg></span><div><b>Everything in one place</b><span class="fd">Movies, series, documentaries, kids and more.</span></div></li><li><span class="fi"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="11" r="4"/><path d="M4 26c0-5 4-8 8-8s8 3 8 8"/><path d="M21 7a4 4 0 0 1 0 8M24 19c2 1 4 3 4 7"/></svg></span><div><b>Watch on several screens</b><span class="fd">TV, phone, tablet or computer.</span></div></li><li><span class="fi"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="26" height="17" rx="3"/><path d="M12 28h8M16 22v6"/></svg></span><div><b>Easy setup</b><span class="fd">Ready in a few minutes, no technical skills needed.</span></div></li><li><span class="fi"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 3L7 18h8l-2 11 12-16h-8z"/></svg></span><div><b>Fast activation</b><span class="fd">Get your access on WhatsApp after you order.</span></div></li><li><span class="fi"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="14" height="26" rx="3"/><path d="M16 24h.01"/></svg></span><div><b>Works with your devices</b><span class="fd">Smart TV, Android, iPhone, Fire TV Stick and more.</span></div></li><li><span class="fi"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16a11 11 0 0 1 19-7l3 3M27 16a11 11 0 0 1-19 7l-3-3M27 5v7h-7M5 27v-7h7"/></svg></span><div><b>Friendly WhatsApp support</b><span class="fd">Ask us anything, we reply on WhatsApp.</span></div></li><li><span class="fi"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="24" height="22" rx="3"/><path d="M4 13h24M10 3v6M22 3v6"/></svg></span><div><b>Flexible plans</b><span class="fd">1, 3, 6, 12 or 24 months, pick what suits you.</span></div></li></ul></div></section>
+
+<section id="catalogue"><div class="wrap">
+<h2>Streaming Without Borders</h2>
+<div class="railw"><div class="rail" id="catalogue-rail" aria-label="Streaming Without Borders">
+<a class="tile film" href="#offres" aria-label="Streaming Without Borders"><img src="assets/catalogue/cat1.jpg" alt="" loading="lazy" decoding="async"></a>
+<a class="tile film" href="#offres" aria-label="Streaming Without Borders"><img src="assets/catalogue/cat2.jpg" alt="" loading="lazy" decoding="async"></a>
+<a class="tile film" href="#offres" aria-label="Streaming Without Borders"><img src="assets/catalogue/cat3.jpg" alt="" loading="lazy" decoding="async"></a>
+<a class="tile film" href="#offres" aria-label="Streaming Without Borders"><img src="assets/catalogue/cat4.png" alt="" loading="lazy" decoding="async"></a>
+<a class="tile film" href="#offres" aria-label="Streaming Without Borders"><img src="assets/catalogue/cat5.jpg" alt="" loading="lazy" decoding="async"></a>
+<a class="tile film" href="#offres" aria-label="Streaming Without Borders"><img src="assets/catalogue/cat6.jpg" alt="" loading="lazy" decoding="async"></a>
+<a class="tile film" href="#offres" aria-label="Streaming Without Borders"><img src="assets/catalogue/cat7.jpg" alt="" loading="lazy" decoding="async"></a>
+<a class="tile film" href="#offres" aria-label="Streaming Without Borders"><img src="assets/catalogue/cat8.png" alt="" loading="lazy" decoding="async"></a>
+<a class="tile film" href="#offres" aria-label="Streaming Without Borders"><img src="assets/catalogue/cat9.png" alt="" loading="lazy" decoding="async"></a>
+</div></div></div></section>
+
+<section id="new-releases"><div class="wrap">
+<h2>New releases</h2><p class="sub">Fresh titles added every week.</p>
+<div class="railw"><div class="rail" id="new-releases-rail" aria-label="New releases"></div></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Available on your devices</h2><p class="sub">Check that your device is compatible before you order.</p>
+<div class="marq"><ul class="track"><li class="chip"><span class="cl"><img src="assets/img-8a8cf865.png" alt="" loading="lazy"></span><span>Smart TV</span></li><li class="chip"><span class="cl"><img src="assets/img-22b38e08.png" alt="" loading="lazy"></span><span>Laptop / PC</span></li><li class="chip"><span class="cl"><img src="assets/img-bb6911a9.png" alt="" loading="lazy"></span><span>Android</span></li><li class="chip"><span class="cl"><img src="assets/img-abc91936.png" alt="" loading="lazy"></span><span>Mac</span></li><li class="chip"><span class="cl"><img src="assets/img-a5e3b49d.png" alt="" loading="lazy"></span><span>Phones</span></li><li class="chip"><span class="cl"><svg viewBox="0 0 48 36" aria-hidden="true"><rect x="1" y="1" width="46" height="34" rx="6" fill="#fff"/><rect x="6" y="6" width="36" height="24" rx="2" fill="#121212"/></svg></span><span>Tablets</span></li><li class="chip"><span class="cl"><img src="assets/img-34e5e797.png" alt="" loading="lazy"></span><span>Fire TV Stick</span></li><li class="chip"><span class="cl"><img src="assets/img-551e9685.png" alt="" loading="lazy"></span><span>Formuler</span></li><li class="chip"><span class="cl"><img src="assets/img-c18b00ac.png" alt="" loading="lazy"></span><span>Roku</span></li><li class="chip"><span class="cl"><img src="assets/img-84cfa7a5.png" alt="" loading="lazy"></span><span>Chromecast</span></li><li class="chip"><span class="cl"><img src="assets/img-0d648397.png" alt="" loading="lazy"></span><span>Windows</span></li><li class="chip"><span class="cl"><img src="assets/img-c0fb2d78.png" alt="" loading="lazy"></span><span>Apple TV</span></li><li class="chip"><span class="cl"><img src="assets/img-c04422d5.png" alt="" loading="lazy"></span><span>Mi Box</span></li><li class="chip"><span class="cl"><img src="assets/img-05f16ed1.png" alt="" loading="lazy"></span><span>Nvidia Shield</span></li><li class="chip"><span class="cl"><img src="assets/img-8a8cf865.png" alt="" loading="lazy"></span><span>Samsung Tizen</span></li><li class="chip"><span class="cl"><img src="assets/img-410d617e.png" alt="" loading="lazy"></span><span>LG webOS</span></li><li class="chip"><span class="cl"><img src="assets/img-1abf26eb.png" alt="" loading="lazy"></span><span>VLC</span></li><li class="chip"><span class="cl"><img src="assets/img-6dcaf633.png" alt="" loading="lazy"></span><span>Plex</span></li><li class="chip dup" aria-hidden="true"><span class="cl"><img src="assets/img-8a8cf865.png" alt="" loading="lazy"></span><span>Smart TV</span></li><li class="chip dup" aria-hidden="true"><span class="cl"><img src="assets/img-22b38e08.png" alt="" loading="lazy"></span><span>Laptop / PC</span></li><li class="chip dup" aria-hidden="true"><span class="cl"><img src="assets/img-bb6911a9.png" alt="" loading="lazy"></span><span>Android</span></li><li class="chip dup" aria-hidden="true"><span class="cl"><img src="assets/img-abc91936.png" alt="" loading="lazy"></span><span>Mac</span></li><li class="chip dup" aria-hidden="true"><span class="cl"><img src="assets/img-a5e3b49d.png" alt="" loading="lazy"></span><span>Phones</span></li><li class="chip dup" aria-hidden="true"><span class="cl"><svg viewBox="0 0 48 36" aria-hidden="true"><rect x="1" y="1" width="46" height="34" rx="6" fill="#fff"/><rect x="6" y="6" width="36" height="24" rx="2" fill="#121212"/></svg></span><span>Tablets</span></li><li class="chip dup" aria-hidden="true"><span class="cl"><img src="assets/img-34e5e797.png" alt="" loading="lazy"></span><span>Fire TV Stick</span></li><li class="chip dup" aria-hidden="true"><span class="cl"><img src="assets/img-551e9685.png" alt="" loading="lazy"></span><span>Formuler</span></li><li class="chip dup" aria-hidden="true"><span class="cl"><img src="assets/img-c18b00ac.png" alt="" loading="lazy"></span><span>Roku</span></li><li class="chip dup" aria-hidden="true"><span class="cl"><img src="assets/img-84cfa7a5.png" alt="" loading="lazy"></span><span>Chromecast</span></li><li class="chip dup" aria-hidden="true"><span class="cl"><img src="assets/img-0d648397.png" alt="" loading="lazy"></span><span>Windows</span></li><li class="chip dup" aria-hidden="true"><span class="cl"><img src="assets/img-c0fb2d78.png" alt="" loading="lazy"></span><span>Apple TV</span></li><li class="chip dup" aria-hidden="true"><span class="cl"><img src="assets/img-c04422d5.png" alt="" loading="lazy"></span><span>Mi Box</span></li><li class="chip dup" aria-hidden="true"><span class="cl"><img src="assets/img-05f16ed1.png" alt="" loading="lazy"></span><span>Nvidia Shield</span></li><li class="chip dup" aria-hidden="true"><span class="cl"><img src="assets/img-8a8cf865.png" alt="" loading="lazy"></span><span>Samsung Tizen</span></li><li class="chip dup" aria-hidden="true"><span class="cl"><img src="assets/img-410d617e.png" alt="" loading="lazy"></span><span>LG webOS</span></li><li class="chip dup" aria-hidden="true"><span class="cl"><img src="assets/img-1abf26eb.png" alt="" loading="lazy"></span><span>VLC</span></li><li class="chip dup" aria-hidden="true"><span class="cl"><img src="assets/img-6dcaf633.png" alt="" loading="lazy"></span><span>Plex</span></li></ul></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>How it works</h2><p class="sub">Three steps, a few minutes.</p>
+<ol class="steps">
+<li><b>Choose a plan</b><span>1, 3, 6, 12 or 24 months.</span></li>
+<li><b>Get your access</b><span>Sent via WhatsApp after you order.</span></li>
+<li><b>Install and enjoy</b><span>Sign in from your device.</span></li>
+</ol></div></section>
+
+<section id="offres"><div class="wrap">
+<h2>Our plans</h2><p class="sub">Choose the duration that suits you.</p>
+<div class="packs" id="packs" role="list" aria-label="Subscription plans"></div>
+</div></section>
+
+
+<section id="avis"><div class="wrap">
+<h2 id="avisTitle">What <span class="gradient">our customers</span> say</h2>
+<p class="sub">Real words from real customers.</p>
+</div>
+<div class="wrap"><div class="rv" id="rv" tabindex="0" aria-label="Customer reviews"></div></div>
+<div class="wrap avis-cta"><p class="sub">Want to know more before you decide?</p><a class="btn ghost" href="https://wa.me/447846521616?text=Hello%20Elviro%20Tv%2C%20I%20would%20like%20to%20know%20more." target="_blank" rel="noopener">Ask us on WhatsApp</a></div>
+</section>
+
+<section id="chats"><div class="wrap">
+<div class="chats-h2"><div class="pillrow"><span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.200 9.100l6.900-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.200 9.100l6.900-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.200 9.100l6.900-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.200 9.100l6.900-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.200 9.100l6.900-.8z"/></svg></span><span class="pill">Customer Reviews</span><span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.200 9.100l6.900-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.200 9.100l6.900-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.200 9.100l6.900-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.200 9.100l6.900-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.200 9.100l6.900-.8z"/></svg></span></div>
+<div class="ttl"><svg class="spk" viewBox="0 0 40 40" aria-hidden="true"><path d="M34 6L16 14M36 20H12M34 34L16 26"/></svg><h2 id="chatsTitle">Hear our <span class="g">Satisfied</span> Customers</h2><svg class="spk r" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 6l18 8M4 20h24M6 34l18-8"/></svg></div><p class="tagl">An exceptional TV experience!</p></div>
+<div class="chats" id="chats-rail"></div>
+<div class="fbar"><div><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="9" width="24" height="16" rx="3"/><path d="M11 4l5 5 5-5M14 14l6 3.500-6 3.500z"/></svg><span>10,000+ Channels</span></div><div><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="2.500"/><circle cx="16" cy="9.500" r="1.800"/><circle cx="22" cy="19" r="1.800"/><circle cx="10" cy="19" r="1.800"/></svg><span>Movies & Series on demand</span></div><div><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M16 10l5 3.500-2 5.500h-6l-2-5.500zM16 4v6M21 13.500l6-2M19 19l3.500 5M13 19l-3.500 5M11 13.500l-6-2"/></svg><span>Sports in HD/4K</span></div><div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18 3L7 18h8l-2 11 12-16h-8z"/></svg><span>Fast installation</span></div><div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 19v-3a10 10 0 0120 0v3"/><rect x="4" y="17" width="5" height="8" rx="2"/><rect x="23" y="17" width="5" height="8" rx="2"/><path d="M26 25c0 3-3 4-7 4"/></svg><span>Responsive support</span></div></div>
+</div>
+<script>
+var CONVOS=[{name:"Daniel M.",msgs:[["c","I tested the service for a few days — honestly nothing to complain about!"],["n","Thanks Daniel! We're glad you're enjoying it."],["c","The sports channels work smoothly ⚽"]]},{name:"Emily R.",msgs:[["c","Can I watch on my Smart TV?"],["n","Of course! It works across Smart TVs and several other devices."],["c","Super easy setup and tons of content. Highly recommend! ❤️"]]},{name:"Sophie L.",msgs:[["c","Hi, are movies available with original audio and subtitles?"],["n","Yes, you get a wide selection of movies and series with multiple languages and subtitles."],["c","Awesome! Picture quality is really sharp. Very happy, thank you 😊"]]},{name:"Laura P.",msgs:[["c","Does the service also work on my phone?"],["n","Yes, you can watch on your smartphone too."],["c","Perfect! I can watch anywhere I go. Love it 😍"]]},{name:"Kevin D.",msgs:[["c","Everything has been running smoothly since I subscribed."],["n","Thanks for your trust, Kevin!"],["c","Lots of movies, series and international channels. Great experience!"]]},{name:"Antoine G.",msgs:[["c","Do you really have lots of international channels?"],["n","Yes! Channels from many different countries are included."],["c","Impressive, I always find something great to watch!"]]},{name:"Olivia C.",msgs:[["c","Is your service compatible with Android TV?"],["n","Yes, Android TV is fully supported."],["c","Great! Everything is simple to use. Thanks for your help!"]]},{name:"Nathan F.",msgs:[["c","I'm using it on my Fire Stick."],["n","Nice! Is everything working well?"],["c","Yes, quick install and very easy to navigate."]]}];
+(function(){
+var PHOTOS={"Emily R.": "assets/img-36d94894.jpg", "Daniel M.": "assets/img-1a60f985.jpg", "Kevin D.": "assets/img-30fdc327.jpg", "Sophie L.": "assets/img-ad146b04.jpg", "Laura P.": "assets/img-5847ad20.jpg", "Antoine G.": "assets/img-8448fb53.jpg", "Olivia C.": "assets/img-42e01cb0.jpg", "Nathan F.": "assets/img-b8d751f3.jpg"};
+function avatar(n,id){if(PHOTOS[n])return '<img src="'+PHOTOS[n]+'" alt="" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block">';
+var P={
+"Daniel M.":{sk:"#f2c9a5",sd:"#d9a47e",h:"#3a2a20",hl:"#5a4334",sh:"#3f6aa8",g:"m",st:"side",ey:"#4a3426"},
+"Emily R.":{sk:"#f6d6bf",sd:"#e0b293",h:"#8f4a22",hl:"#b96a35",sh:"#d96b6b",g:"f",st:"long",ey:"#3f6b52"},
+"Sophie L.":{sk:"#ebbf9c",sd:"#cf9c76",h:"#2a1a14",hl:"#47302a",sh:"#2f7f78",g:"f",st:"bob",ey:"#3a2a22",gl:1},
+"Laura P.":{sk:"#f7dbc8",sd:"#e3b9a0",h:"#d0a04a",hl:"#ecc774",sh:"#7a5ab0",g:"f",st:"long",ey:"#4b7ea8"},
+"Kevin D.":{sk:"#c98f64",sd:"#a86e48",h:"#1d1512",hl:"#3a2c25",sh:"#2f3b4f",g:"m",st:"short",ey:"#2a1c14",bd:1},
+"Antoine G.":{sk:"#f1cba9",sd:"#d9a883",h:"#5e3d24",hl:"#82583a",sh:"#c9863a",g:"m",st:"side",ey:"#3b5b7a"},
+"Olivia C.":{sk:"#e2b08a",sd:"#c28c66",h:"#191110",hl:"#3a2a28",sh:"#b04a6a",g:"f",st:"bob",ey:"#2a1a14"},
+"Nathan F.":{sk:"#f3d1b3",sd:"#dbae8b",h:"#8a5a2b",hl:"#b07c42",sh:"#4f8a5a",g:"m",st:"short",ey:"#4a3a2a"}}[n]||{};
+var p=P,u=id,f=p.g=='f';
+var hairBack=f?(p.st=='bob'?'<path d="M13 30C11 12 22 5 32 5s21 7 19 25c-.3 9-2 14-5 17H18c-3-3-4.7-8-5-17z" fill="'+p.h+'"/>':'<path d="M12 30C10 11 21 4 32 4s22 7 20 26c0 11-1 20-4 28H16c-3-8-4-17-4-28z" fill="'+p.h+'"/>'):'';
+var hairFront=f?('<path d="M16 28C15 15 22 10 32 10s17 5 16 18c-3-8-8-12-16-12s-13 4-16 12z" fill="'+p.h+'"/><path d="M20 15c4-3 9-4 14-3" stroke="'+p.hl+'" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/>')
+:(p.st=='side'?'<path d="M15.5 28C14 14 21 8 32 8s18 6 16.5 20c-1-6-3-10-6-11-5 2-14 1-19-3-4 2-7 7-8 14z" fill="'+p.h+'"/><path d="M22 12c4-2 9-2 13 0" stroke="'+p.hl+'" stroke-width="1.5" fill="none" stroke-linecap="round"/>'
+:'<path d="M15.5 28C14 13 21 7.5 32 7.5S50 13 48.5 28c-1-7-3-11-7-12-6 1.5-12 1.5-18 0-4 1-6 5-7.5 12z" fill="'+p.h+'"/><path d="M22 11c4-2 9-2 13 0" stroke="'+p.hl+'" stroke-width="1.5" fill="none" stroke-linecap="round"/>');
+var beard=p.bd?'<path d="M17 33c1 11 6 17 15 17s14-6 15-17c-2 5-5 7-9 8-4-1.500-8-1.500-12 0-4-1-7-3-9-8z" fill="'+p.h+'" opacity=".95"/>':'';
+var gl=p.gl?'<g fill="none" stroke="#2b2b2b" stroke-width="1.5"><rect x="19.5" y="26" width="10" height="8" rx="3.5"/><rect x="34.500" y="26" width="10" height="8" rx="3.5"/><path d="M29.500 29.500h5"/></g>':'';
+return '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs>'
++'<linearGradient id="b'+u+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3f3ef"/><stop offset="1" stop-color="#b5d9d1"/></linearGradient>'
++'<radialGradient id="s'+u+'" cx=".4" cy=".35" r=".85"><stop offset="0" stop-color="'+p.sk+'"/><stop offset="1" stop-color="'+p.sd+'"/></radialGradient>'
++'<linearGradient id="c'+u+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+p.sh+'"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs>'
++'<rect width="64" height="64" fill="url(#b'+u+')"/>'+hairBack
++'<path d="M6 66c1-12 9-18 20-19h12c11 1 19 7 20 19z" fill="'+p.sh+'"/><path d="M6 66c1-12 9-18 20-19h12c11 1 19 7 20 19z" fill="url(#c'+u+')"/>'
++'<path d="M25 47l7 9 7-9" fill="'+p.sd+'"/><path d="M24 47l8 10 8-10" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" opacity=".85"/>'
++'<rect x="27" y="38" width="10" height="11" rx="4" fill="'+p.sd+'"/>'
++'<ellipse cx="15.500" cy="31" rx="2.600" ry="4" fill="'+p.sd+'"/><ellipse cx="48.500" cy="31" rx="2.600" ry="4" fill="'+p.sd+'"/>'
++'<path d="M16 28C16 15 22 10.500 32 10.500S48 15 48 28c0 12-6 21-16 21S16 40 16 28z" fill="url(#s'+u+')"/>'
++beard+hairFront
++'<path d="M21 24.500q3.500-2 7-.5M36 24q3.500-1.500 7 .5" stroke="'+p.h+'" stroke-width="1.700" fill="none" stroke-linecap="round"/>'
++'<ellipse cx="24.500" cy="29.500" rx="2.800" ry="2.200" fill="#fff"/><ellipse cx="39.500" cy="29.500" rx="2.800" ry="2.200" fill="#fff"/>'
++'<circle cx="24.700" cy="29.600" r="1.600" fill="'+p.ey+'"/><circle cx="39.700" cy="29.600" r="1.600" fill="'+p.ey+'"/><circle cx="24.700" cy="29.600" r=".8" fill="#111"/><circle cx="39.700" cy="29.600" r=".8" fill="#111"/><circle cx="25.300" cy="29" r=".5" fill="#fff"/><circle cx="40.300" cy="29" r=".5" fill="#fff"/>'
++gl+'<path d="M32 31.500c-.9 3-1.200 4.500 0 5.200 .8.300 1.800.1 2-.5" stroke="'+p.sd+'" stroke-width="1.300" fill="none" stroke-linecap="round"/>'
++'<path d="M26.500 41.500q5.500 4 11 0" stroke="#a5523f" stroke-width="1.800" fill="none" stroke-linecap="round"/><path d="M28 41.800q4 2.800 8 0q-4 3.700-8 0z" fill="#fff" opacity=".9"/>'
++'<circle cx="21.500" cy="36" r="3" fill="#f08a7a" opacity=".22"/><circle cx="42.500" cy="36" r="3" fill="#f08a7a" opacity=".22"/></svg>'}
+
+var IC='<span class="cph-ic"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10.5l6-3.5v10l-6-3.5z"/></svg><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 005 5L15 12l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg></span>';
+var TK='<svg class="tk" viewBox="0 0 18 11"><path d="M1 6l3.5 3.5L11 1.5M7 9.5l.5.5L16 1.5"/></svg>';
+var BT=['14:20','11:10','20:01','16:40','10:15','18:50','09:32','21:08'];
+function hm(j,k){var q=BT[j%8].split(':'),t=(+q[0])*60+(+q[1])+[0,2,4][k%3];return ('0'+Math.floor(t/60)%24).slice(-2)+':'+('0'+t%60).slice(-2)}
+function esc(x){return x.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var rail=document.getElementById('chats-rail'),trk=document.createElement('div');trk.className='trk';
+CONVOS.forEach(function(cv,j){if(!cv)return;
+var d=document.createElement('div');d.className='cph';
+d.innerHTML='<div class="cph-top"><i class="cph-notch"></i><span class="cph-av">'+avatar(cv.name,j)+'</span><span class="cph-nm">'+cv.name+'<small>online</small></span>'+IC+'</div><div class="cph-chat">'+cv.msgs.map(function(x,k){return '<div class="cb '+x[0]+'">'+esc(x[1])+'<span class="tm"><em>'+hm(j,k)+'</em>'+(x[0]=='n'?TK:'')+'</span></div>'}).join('')+'</div><div class="cph-in"><svg class="sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14c1 1.6 2.2 2.3 3.5 2.3s2.5-.7 3.5-2.3M9 10h.01M15 10h.01"/></svg><span>Write a message...</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></svg></b></div>';
+trk.appendChild(d)});
+Array.prototype.slice.call(trk.children).forEach(function(k){var cl=k.cloneNode(true);cl.setAttribute('aria-hidden','true');trk.appendChild(cl)});
+rail.appendChild(trk);
+})();
+</script>
+</section>
+
+<section><div class="wrap"><div class="cta"><h2>Ready to start?</h2><p>Questions before you choose? Our team replies on WhatsApp.</p><a class="btn" href="https://wa.me/447846521616?text=Hello%20Elviro%20Tv%2C%20I%20would%20like%20to%20know%20more." target="_blank" rel="noopener">Contact Elviro Tv</a></div></div></section>
+
+
+<script>
+/* Place your licensed poster images in assets/films/ */
+var FILMS=[
+  {img:'assets/films/film1.png'},
+  {img:'assets/films/film2.jpg'},
+  {img:'assets/films/film3.jpg'},
+  {img:'assets/films/film4.jpg'},
+  {img:'assets/films/film5.jpg'},
+  {img:'assets/films/film6.jpg'},
+  {img:'assets/films/film7.jpg'},
+  {img:'assets/films/film8.jpg'},
+  {img:'assets/films/film9.png'},
+  {img:'assets/films/film10.png'},
+  {img:'assets/films/film11.jpg'},
+  {img:'assets/films/film12.jpg'}
+];
+(function(){
+  var nr=document.getElementById('new-releases-rail');
+  if(!nr||!FILMS.length)return;
+  var ICON='<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="14" width="44" height="36" rx="4"/><path d="M18 14v36M46 14v36M10 26h8M10 38h8M46 26h8M46 38h8M27 24l12 8-12 8z"/></svg>';
+  nr.addEventListener('error',function(e){
+    var t=e.target;
+    if(t&&t.tagName==='IMG'){
+      if(t.parentElement)t.parentElement.classList.add('no-img');
+      t.remove();
+    }
+  },true);
+  FILMS.forEach(function(f){
+    var a=document.createElement('a');
+    a.className='tile film';
+    a.href='#offres';
+    a.setAttribute('aria-label',f.title||'New release');
+    if(f.img){
+      var im=document.createElement('img');
+      im.src=f.img;
+      im.alt='';
+      im.loading='lazy';
+      im.decoding='async';
+      a.appendChild(im);
+    }else{
+      a.classList.add('no-img');
+    }
+    a.insertAdjacentHTML('beforeend',ICON);
+    nr.appendChild(a);
+  });
+})();
+</script>
+<script>
+(function(){
+function initRail(r){
+  var kids=[].slice.call(r.children);if(!kids.length)return;
+  var firstClone=null;
+  kids.forEach(function(k,idx){var c=k.cloneNode(true);c.setAttribute('aria-hidden','true');c.tabIndex=-1;if(idx===0)firstClone=c;r.appendChild(c)});
+  r.style.scrollSnapType='none';
+  var down=false,sx=0,sl=0,mv=false,pos=0,last=0,touch=false,visible=true,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting},{threshold:0}).observe(r)}
+  function half(){return (firstClone&&firstClone.offsetLeft>kids[0].offsetLeft)?(firstClone.offsetLeft-kids[0].offsetLeft):(r.scrollWidth+14)/2}
+  function wrap(){var h=half();if(r.scrollLeft>=h)r.scrollLeft-=h;else if(r.scrollLeft<=0)r.scrollLeft+=h;pos=r.scrollLeft}
+  r.scrollLeft=1;pos=1;
+  r.addEventListener('mousedown',function(e){if(e.button)return;down=true;mv=false;sx=e.pageX;sl=r.scrollLeft});
+  window.addEventListener('mousemove',function(e){if(!down)return;var d=e.pageX-sx;if(!mv&&Math.abs(d)>5){mv=true;r.classList.add('drag')}if(mv){r.scrollLeft=sl-d;wrap()}});
+  window.addEventListener('mouseup',function(){if(down){down=false;r.classList.remove('drag');pos=r.scrollLeft}});
+  r.addEventListener('dragstart',function(e){e.preventDefault()});
+  r.addEventListener('touchstart',function(){touch=true},{passive:true});
+  r.addEventListener('touchend',function(){setTimeout(function(){touch=false;pos=r.scrollLeft},600)},{passive:true});
+  r.addEventListener('scroll',function(){if(touch)wrap()},{passive:true});
+  function tick(t){var dt=Math.min(t-last,50);last=t;if(visible&&!document.hidden&&!down&&!touch&&!reduce){pos+=dt*0.035;if(pos>=half())pos-=half();r.scrollLeft=pos}requestAnimationFrame(tick)}
+  requestAnimationFrame(function(t){last=t;requestAnimationFrame(tick)});
+}
+[].forEach.call(document.querySelectorAll('.rail'),initRail);
+})();
+</script>
+</main>
+
+<footer><div class="wrap foot"><span>© 2026 Elviro Tv. All rights reserved.</span></div></footer>
+<a class="wa" href="https://wa.me/447846521616?text=Hello%20Elviro%20Tv%2C%20I%20would%20like%20some%20information." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 4a12 12 0 0 0-10.3 18.1L4 28l6.1-1.6A12 12 0 1 0 16 4zm0 2.2a9.8 9.8 0 1 1-5 18.2l-.4-.2-3.6.9 1-3.5-.2-.4A9.8 9.8 0 0 1 16 6.2z"/><path fill="#fff" d="M12.2 10.5c-.3-.6-.6-.6-.9-.6h-.7c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.4 3.6 1.5 3.8c.2.2 2.6 4.1 6.4 5.6 3.200 1.200 3.800.9 4.500.9.700-.1 2.200-.9 2.500-1.800.3-.9.3-1.600.2-1.800-.1-.2-.3-.3-.7-.5l-2.200-1.100c-.3-.1-.5-.2-.8.2-.2.3-.9 1.100-1.100 1.300-.2.2-.4.2-.7.1-.4-.2-1.500-.6-2.800-1.700-1-.9-1.700-2-1.900-2.400-.2-.4 0-.6.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2.1-.4 0-.6z"/></svg></a>
+<script>
+(function(){
+var b=document.getElementById('burger'),d=document.getElementById('drop');
+function close(){d.hidden=true;b.setAttribute('aria-expanded','false')}
+b.addEventListener('click',function(e){e.stopPropagation();var o=d.hidden;d.hidden=!o;b.setAttribute('aria-expanded',String(o))});
+d.addEventListener('click',close);
+document.addEventListener('click',function(e){if(!d.hidden&&!d.contains(e.target))close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+window.addEventListener('resize',function(){if(innerWidth>760)close()});
+})();
+</script>
+<script>
+var HERO_CLIPS=[
+  "assets/hero/clip1.mp4",
+  "assets/hero/clip2.mp4",
+  "assets/hero/clip3.mp4",
+  "assets/hero/clip4.mp4"
+];
+var CLIP_SECONDS=3.5;
+var CLIP_SPEED=1.8;
+(function(){
+  if(!HERO_CLIPS.length)return;
+  try{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}
+  var c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||'')))return;
+  var hero=document.getElementById('accueil');
+  var vids=document.querySelectorAll('.hero .bgv');
+  if(vids.length<2)return;
+  var a=0,idx=0,switching=false,timer=null;
+  function setSpeed(el){
+    try{el.defaultPlaybackRate=CLIP_SPEED;el.playbackRate=CLIP_SPEED}catch(e){}
+  }
+  function loadClip(el,src){
+    el.src=src;
+    el.preload='auto';
+    setSpeed(el);
+    el.load();
+  }
+  function showVideo(el){
+    el.classList.add('on');
+    if(hero)hero.classList.add('vid-on');
+  }
+  function schedule(){
+    clearTimeout(timer);
+    if(HERO_CLIPS.length>1)timer=setTimeout(next,CLIP_SECONDS*1000);
+  }
+  function next(){
+    if(switching)return;
+    clearTimeout(timer);
+    switching=true;
+    var nxtIdx=(idx+1)%HERO_CLIPS.length;
+    var cur=vids[a],nxt=vids[1-a];
+    if(nxt.getAttribute('src')!==HERO_CLIPS[nxtIdx])loadClip(nxt,HERO_CLIPS[nxtIdx]);
+    try{nxt.currentTime=0}catch(e){}
+    setSpeed(nxt);
+    var pr=nxt.play();
+    function done(){
+      setSpeed(nxt);
+      showVideo(nxt);
+      cur.classList.remove('on');
+      cur.pause();
+      a=1-a;
+      idx=nxtIdx;
+      switching=false;
+      schedule();
+      var preloadIdx=(idx+1)%HERO_CLIPS.length;
+      setTimeout(function(){if(cur!==vids[a])loadClip(cur,HERO_CLIPS[preloadIdx])},550);
+    }
+    if(pr&&pr.then){pr.then(done).catch(function(){switching=false;schedule();})}else{done();}
+  }
+  vids.forEach(function(v,i){
+    v.addEventListener('loadedmetadata',function(){setSpeed(v)});
+    v.addEventListener('playing',function(){
+      setSpeed(v);
+      if(i===a){showVideo(v);schedule();}
+    });
+    v.addEventListener('ended',function(){if(i===a)next()});
+    v.addEventListener('error',function(){if(i===a&&HERO_CLIPS.length>1)next()});
+  });
+  loadClip(vids[0],HERO_CLIPS[0]);
+  var pr=vids[0].play();
+  if(pr&&pr.catch)pr.catch(function(){});
+  if(HERO_CLIPS.length>1)loadClip(vids[1],HERO_CLIPS[1]);
+})();
+</script>
+<script>
+var TR={"New releases": ["Nouveautés", "Nieuw", "Neuerscheinungen", "Νέες κυκλοφορίες", "Nyheter", "Nyheter", "Nyheder"], "Fresh titles added every week.": ["De nouveaux titres chaque semaine.", "Elke week nieuwe titels.", "Jede Woche neue Titel.", "Νέοι τίτλοι κάθε εβδομάδα.", "Nya titlar varje vecka.", "Nye titler hver uke.", "Nye titler hver uge."], "Added this week": ["Ajouté cette semaine", "Deze week toegevoegd", "Diese Woche hinzugefügt", "Προστέθηκε αυτή την εβδομάδα", "Tillagd den här veckan", "Lagt til denne uken", "Tilføjet denne uge"], "NEW": ["NOUVEAU", "NIEUW", "NEU", "ΝΕΟ", "NYTT", "NYTT", "NYT"], "Action": ["Action", "Actie", "Action", "Δράση", "Action", "Action", "Action"], "Thriller": ["Thriller", "Thriller", "Thriller", "Θρίλερ", "Thriller", "Thriller", "Thriller"], "Comedy": ["Comédie", "Komedie", "Komödie", "Κωμωδία", "Komedi", "Komedie", "Komedie"], "Sci-Fi": ["Science-fiction", "Sciencefiction", "Science-Fiction", "Επιστημονική φαντασία", "Science fiction", "Science fiction", "Science fiction"], "Drama": ["Drame", "Drama", "Drama", "Δράμα", "Drama", "Drama", "Drama"], "Animation": ["Animation", "Animatie", "Animation", "Κινούμενα σχέδια", "Animation", "Animasjon", "Animation"],"An exceptional TV experience!": ["Une expérience TV exceptionnelle !", "Een uitzonderlijke tv-ervaring!", "Ein außergewöhnliches TV-Erlebnis!", "Μια εξαιρετική εμπειρία τηλεόρασης!", "En exceptionell tv-upplevelse!", "En eksepsjonell TV-opplevelse!", "En enestående tv-oplevelse!"], "10,000+ Channels": ["Plus de 10 000 chaînes", "Meer dan 10.000 zenders", "Über 10.000 Sender", "Πάνω από 10.000 κανάλια", "Över 10 000 kanaler", "Over 10 000 kanaler", "Over 10.000 kanaler"], "Movies & Series on demand": ["Films & séries à volonté", "Films & series op aanvraag", "Filme & Serien auf Abruf", "Ταινίες & σειρές κατ' απαίτηση", "Filmer & serier på begäran", "Filmer og serier på forespørsel", "Film & serier on demand"], "Sports in HD/4K": ["Sports en HD/4K", "Sport in HD/4K", "Sport in HD/4K", "Αθλητικά σε HD/4K", "Sport i HD/4K", "Sport i HD/4K", "Sport i HD/4K"], "Fast installation": ["Installation rapide", "Snelle installatie", "Schnelle Installation", "Γρήγορη εγκατάσταση", "Snabb installation", "Rask installasjon", "Hurtig installation"], "Responsive support": ["Support réactif", "Snelle support", "Reaktionsschneller Support", "Άμεση υποστήριξη", "Snabb support", "Rask support", "Hurtig support"],"Write a message...": ["Écrire un message...", "Schrijf een bericht...", "Nachricht schreiben...", "Γράψτε ένα μήνυμα...", "Skriv ett meddelande...", "Skriv en melding...", "Skriv en besked..."], "online": ["en ligne", "online", "online", "συνδεδεμένος", "online", "pålogget", "online"],"Customer Reviews": ["Avis clients", "Klantbeoordelingen", "Kundenbewertungen", "Κριτικές πελατών", "Kundomdömen", "Kundeanmeldelser", "Kundeanmeldelser"], "Hear our": ["Écoutez nos", "Hoor onze", "Hören Sie unsere", "Ακούστε τους", "Hör våra", "Hør våre", "Hør vores"], "Satisfied Customers": ["clients satisfaits", "tevreden klanten", "zufriedenen Kunden", "ικανοποιημένους πελάτες μας", "nöjda kunder", "fornøyde kunder", "tilfredse kunder"],"Hear from our satisfied customers": ["Découvrez l'avis de nos clients satisfaits", "Hoor van onze tevreden klanten", "Das sagen unsere zufriedenen Kunden", "Ακούστε από τους ικανοποιημένους πελάτες μας", "Hör från våra nöjda kunder", "Hør fra våre fornøyde kunder", "Hør fra vores tilfredse kunder"],"14-30 days": ["14-30 jours", "14-30 dagen", "14-30 Tage", "14-30 ημέρες", "14-30 dagar", "14-30 dager", "14-30 dage"], "Money-back guarantee": ["Garantie satisfait ou remboursé", "Geld-terug-garantie", "Geld-zurück-Garantie", "Εγγύηση επιστροφής χρημάτων", "Pengarna-tillbaka-garanti", "Pengene-tilbake-garanti", "Pengene-tilbage-garanti"], "24/7": ["24h/24, 7j/7", "24/7", "24/7", "24/7", "24/7", "24/7", "24/7"], "Chat support": ["Support par chat", "Chatondersteuning", "Chat-Support", "Υποστήριξη μέσω chat", "Chattsupport", "Chat-støtte", "Chat-support"], "Instant": ["Instantanée", "Direct", "Sofort", "Άμεση", "Direkt", "Umiddelbar", "Øjeblikkelig"], "Activation": ["Activation", "Activering", "Aktivierung", "Ενεργοποίηση", "Aktivering", "Aktivering", "Aktivering"], "Free": ["Essai", "Gratis", "Kostenlose", "Δωρεάν", "Gratis", "Gratis", "Gratis"], "Trial before you pay": ["gratuit avant de payer", "proefperiode voor je betaalt", "Testphase vor der Zahlung", "δοκιμή πριν πληρώσετε", "provperiod innan du betalar", "prøveperiode før du betaler", "prøveperiode før du betaler"],"Start your free trial":["Commencez votre essai gratuit","Start je gratis proefperiode","Starten Sie Ihre kostenlose Testphase","Ξεκινήστε τη δωρεάν δοκιμή σας","Starta din gratis provperiod","Start din gratis prøveperiode","Start din gratis prøveperiode"],"Boxing":["Boxe","Boksen","Boxen","Πυγμαχία","Boxning","Boksing","Boksning"],"/mo":["/mois","/mnd","/Mon.","/μήν.","/mån","/md","/md"],"Choose the duration that suits you.":["Choisissez la durée qui vous convient.","Kies de looptijd die bij je past.","Wählen Sie die passende Laufzeit.","Επιλέξτε τη διάρκεια που σας ταιριάζει.","Välj den period som passar dig.","Velg varigheten som passer deg.","Vælg den varighed, der passer dig."],"Start Free Trial":["Essai gratuit","Start gratis proefperiode","Kostenlos testen","Ξεκινήστε δωρεάν δοκιμή","Starta gratis provperiod","Start gratis prøveperiode","Start gratis prøveperiode"],"Home": ["Accueil", "Home", "Startseite", "Αρχική", "Hem", "Hjem", "Hjem"], "Pricing": ["Tarifs", "Prijzen", "Preise", "Τιμές", "Priser", "Priser", "Priser"], "Movies & Series": ["Films et séries", "Films & series", "Filme & Serien", "Ταινίες & σειρές", "Filmer & serier", "Filmer og serier", "Film og serier"], "Welcome to Elviro Tv": ["Bienvenue sur Elviro Tv", "Welkom bij Elviro Tv", "Willkommen bei Elviro Tv", "Καλώς ήρθατε στο Elviro Tv", "Välkommen till Elviro Tv", "Velkommen til Elviro Tv", "Velkommen til Elviro Tv"], "Watch. Anywhere.": ["Regardez. Partout.", "Kijk. Overal.", "Schauen. Überall.", "Δείτε. Οπουδήποτε.", "Titta. Överallt.", "Se. Overalt.", "Se. Overalt."], "Your entertainment on TV, phone, tablet and computer. Fast activation and support on WhatsApp.": ["Votre divertissement sur TV, téléphone, tablette et ordinateur. Activation rapide et assistance sur WhatsApp.", "Jouw entertainment op tv, telefoon, tablet en computer. Snelle activering en ondersteuning via WhatsApp.", "Ihre Unterhaltung auf Fernseher, Smartphone, Tablet und Computer. Schnelle Aktivierung und Support über WhatsApp.", "Η ψυχαγωγία σας σε τηλεόραση, κινητό, tablet και υπολογιστή. Γρήγορη ενεργοποίηση και υποστήριξη μέσω WhatsApp.", "Din underhållning på tv, mobil, surfplatta och dator. Snabb aktivering och support via WhatsApp.", "Din underholdning på TV, mobil, nettbrett og datamaskin. Rask aktivering og støtte via WhatsApp.", "Din underholdning på tv, mobil, tablet og computer. Hurtig aktivering og support via WhatsApp."], "See plans": ["Voir les offres", "Bekijk abonnementen", "Tarife ansehen", "Δείτε τα πακέτα", "Se abonnemang", "Se abonnementer", "Se abonnementer"], "Chat on WhatsApp": ["Discuter sur WhatsApp", "Chat via WhatsApp", "Per WhatsApp chatten", "Συνομιλία στο WhatsApp", "Chatta på WhatsApp", "Chat på WhatsApp", "Chat på WhatsApp"], "Multi-screen": ["Multi-écrans", "Meerdere schermen", "Mehrere Bildschirme", "Πολλαπλές οθόνες", "Flera skärmar", "Flere skjermer", "Flere skærme"], "Fast activation": ["Activation rapide", "Snelle activering", "Schnelle Aktivierung", "Γρήγορη ενεργοποίηση", "Snabb aktivering", "Rask aktivering", "Hurtig aktivering"], "WhatsApp support": ["Assistance WhatsApp", "WhatsApp-ondersteuning", "WhatsApp-Support", "Υποστήριξη WhatsApp", "WhatsApp-support", "WhatsApp-støtte", "WhatsApp-support"], "Why Elviro Tv": ["Pourquoi Elviro Tv", "Waarom Elviro Tv", "Warum Elviro Tv", "Γιατί Elviro Tv", "Varför Elviro Tv", "Hvorfor Elviro Tv", "Hvorfor Elviro Tv"], "The essentials at a glance.": ["L’essentiel en un coup d’œil.", "De essentie in één oogopslag.", "Das Wichtigste auf einen Blick.", "Τα βασικά με μια ματιά.", "Det viktigaste på ett ögonkast.", "Det viktigste på et øyeblikk.", "Det vigtigste med et enkelt blik."], "Everything in one place": ["Tout au même endroit", "Alles op één plek", "Alles an einem Ort", "Όλα σε ένα μέρος", "Allt på ett ställe", "Alt på ett sted", "Alt på ét sted"], "Movies, series, documentaries, kids and more.": ["Films, séries, documentaires, enfants et plus encore.", "Films, series, documentaires, kinderen en meer.", "Filme, Serien, Dokumentationen, Kinder und mehr.", "Ταινίες, σειρές, ντοκιμαντέρ, παιδικά και άλλα.", "Filmer, serier, dokumentärer, barn och mer.", "Filmer, serier, dokumentarer, barn og mer.", "Film, serier, dokumentarer, børn og mere."], "Watch on several screens": ["Regardez sur plusieurs écrans", "Kijk op meerdere schermen", "Auf mehreren Bildschirmen schauen", "Δείτε σε πολλές οθόνες", "Titta på flera skärmar", "Se på flere skjermer", "Se på flere skærme"], "TV, phone, tablet or computer.": ["TV, téléphone, tablette ou ordinateur.", "Tv, telefoon, tablet of computer.", "Fernseher, Smartphone, Tablet oder Computer.", "Τηλεόραση, κινητό, tablet ή υπολογιστής.", "Tv, mobil, surfplatta eller dator.", "TV, mobil, nettbrett eller datamaskin.", "Tv, mobil, tablet eller computer."], "Easy setup": ["Installation facile", "Eenvoudige installatie", "Einfache Einrichtung", "Εύκολη εγκατάσταση", "Enkel installation", "Enkelt oppsett", "Nem opsætning"], "Ready in a few minutes, no technical skills needed.": ["Prêt en quelques minutes, aucune compétence technique requise.", "Binnen enkele minuten klaar, geen technische kennis nodig.", "In wenigen Minuten startklar, keine technischen Kenntnisse nötig.", "Έτοιμο σε λίγα λεπτά, χωρίς τεχνικές γνώσεις.", "Klart på några minuter, inga tekniska kunskaper krävs.", "Klart på få minutter, ingen teknisk kunnskap nødvendig.", "Klar på få minutter, ingen tekniske kundskaber nødvendige."], "Get your access on WhatsApp after you order.": ["Recevez votre accès sur WhatsApp après votre commande.", "Ontvang je toegang via WhatsApp na je bestelling.", "Sie erhalten Ihren Zugang nach der Bestellung per WhatsApp.", "Λάβετε την πρόσβασή σας στο WhatsApp μετά την παραγγελία.", "Få din åtkomst via WhatsApp efter beställning.", "Få tilgangen din på WhatsApp etter bestilling.", "Få din adgang på WhatsApp efter bestilling."], "Works with your devices": ["Compatible avec vos appareils", "Werkt op jouw apparaten", "Funktioniert auf Ihren Geräten", "Λειτουργεί στις συσκευές σας", "Fungerar på dina enheter", "Fungerer på enhetene dine", "Virker på dine enheder"], "Smart TV, Android, iPhone, Fire TV Stick and more.": ["Smart TV, Android, iPhone, Fire TV Stick et plus encore.", "Smart-tv, Android, iPhone, Fire TV Stick en meer.", "Smart-TV, Android, iPhone, Fire TV Stick und mehr.", "Smart TV, Android, iPhone, Fire TV Stick και άλλα.", "Smart-tv, Android, iPhone, Fire TV Stick och mer.", "Smart-TV, Android, iPhone, Fire TV Stick og mer.", "Smart-tv, Android, iPhone, Fire TV Stick og mere."], "Friendly WhatsApp support": ["Assistance WhatsApp conviviale", "Vriendelijke WhatsApp-ondersteuning", "Freundlicher WhatsApp-Support", "Φιλική υποστήριξη WhatsApp", "Vänlig WhatsApp-support", "Vennlig WhatsApp-støtte", "Venlig WhatsApp-support"], "Ask us anything, we reply on WhatsApp.": ["Posez-nous vos questions, nous répondons sur WhatsApp.", "Stel ons gerust een vraag, we antwoorden via WhatsApp.", "Fragen Sie uns alles, wir antworten per WhatsApp.", "Ρωτήστε μας ό,τι θέλετε, απαντάμε στο WhatsApp.", "Fråga oss vad som helst, vi svarar på WhatsApp.", "Spør oss om hva som helst, vi svarer på WhatsApp.", "Spørg os om hvad som helst, vi svarer på WhatsApp."], "Flexible plans": ["Offres flexibles", "Flexibele abonnementen", "Flexible Tarife", "Ευέλικτα πακέτα", "Flexibla abonnemang", "Fleksible abonnementer", "Fleksible abonnementer"], "1, 3, 6, 12 or 24 months, pick what suits you.": ["1, 3, 6, 12 ou 24 mois, choisissez ce qui vous convient.", "1, 3, 6, 12 of 24 maanden, kies wat bij je past.", "1, 3, 6, 12 oder 24 Monate, wählen Sie, was zu Ihnen passt.", "1, 3, 6, 12 ή 24 μήνες, επιλέξτε ό,τι σας ταιριάζει.", "1, 3, 6, 12 eller 24 månader, välj det som passar dig.", "1, 3, 6, 12 eller 24 måneder, velg det som passer deg.", "1, 3, 6, 12 eller 24 måneder, vælg det der passer dig."], "Streaming Without Borders": ["Streaming sans frontières", "Streamen zonder grenzen", "Streaming ohne Grenzen", "Streaming χωρίς σύνορα", "Streaming utan gränser", "Strømming uten grenser", "Streaming uden grænser"], "Movies": ["Films", "Films", "Filme", "Ταινίες", "Filmer", "Filmer", "Film"], "Sport": ["Sport", "Sport", "Sport", "Αθλητικά", "Sport", "Sport", "Sport"], "Series": ["Séries", "Series", "Serien", "Σειρές", "Serier", "Serier", "Serier"], "Documentaries": ["Documentaires", "Documentaires", "Dokumentationen", "Ντοκιμαντέρ", "Dokumentärer", "Dokumentarer", "Dokumentarer"], "Kids": ["Enfants", "Kinderen", "Kinder", "Παιδικά", "Barn", "Barn", "Børn"], "Entertainment": ["Divertissement", "Entertainment", "Unterhaltung", "Ψυχαγωγία", "Underhållning", "Underholdning", "Underholdning"], "Available on your devices": ["Disponible sur vos appareils", "Beschikbaar op jouw apparaten", "Verfügbar auf Ihren Geräten", "Διαθέσιμο στις συσκευές σας", "Tillgängligt på dina enheter", "Tilgjengelig på enhetene dine", "Tilgængelig på dine enheder"], "Check that your device is compatible before you order.": ["Vérifiez que votre appareil est compatible avant de commander.", "Controleer of je apparaat compatibel is voordat je bestelt.", "Prüfen Sie vor der Bestellung, ob Ihr Gerät kompatibel ist.", "Ελέγξτε ότι η συσκευή σας είναι συμβατή πριν παραγγείλετε.", "Kontrollera att din enhet är kompatibel innan du beställer.", "Sjekk at enheten din er kompatibel før du bestiller.", "Tjek at din enhed er kompatibel, før du bestiller."], "How it works": ["Comment ça marche", "Hoe het werkt", "So funktioniert’s", "Πώς λειτουργεί", "Så fungerar det", "Slik fungerer det", "Sådan fungerer det"], "Three steps, a few minutes.": ["Trois étapes, quelques minutes.", "Drie stappen, een paar minuten.", "Drei Schritte, wenige Minuten.", "Τρία βήματα, λίγα λεπτά.", "Tre steg, några minuter.", "Tre trinn, noen få minutter.", "Tre trin, få minutter."], "Choose a plan": ["Choisissez une offre", "Kies een abonnement", "Tarif wählen", "Επιλέξτε πακέτο", "Välj ett abonnemang", "Velg et abonnement", "Vælg et abonnement"], "1, 3, 6, 12 or 24 months.": ["1, 3, 6, 12 ou 24 mois.", "1, 3, 6, 12 of 24 maanden.", "1, 3, 6, 12 oder 24 Monate.", "1, 3, 6, 12 ή 24 μήνες.", "1, 3, 6, 12 eller 24 månader.", "1, 3, 6, 12 eller 24 måneder.", "1, 3, 6, 12 eller 24 måneder."], "Get your access": ["Recevez votre accès", "Ontvang je toegang", "Zugang erhalten", "Λάβετε πρόσβαση", "Få din åtkomst", "Få tilgang", "Få din adgang"], "Sent via WhatsApp after you order.": ["Envoyé via WhatsApp après votre commande.", "Verstuurd via WhatsApp na je bestelling.", "Per WhatsApp nach der Bestellung zugesandt.", "Αποστέλλεται μέσω WhatsApp μετά την παραγγελία.", "Skickas via WhatsApp efter beställning.", "Sendes via WhatsApp etter bestilling.", "Sendes via WhatsApp efter bestilling."], "Install and enjoy": ["Installez et profitez", "Installeer en geniet", "Installieren und genießen", "Εγκαταστήστε και απολαύστε", "Installera och njut", "Installer og nyt", "Installer og nyd"], "Sign in from your device.": ["Connectez-vous depuis votre appareil.", "Log in vanaf je apparaat.", "Melden Sie sich auf Ihrem Gerät an.", "Συνδεθείτε από τη συσκευή σας.", "Logga in från din enhet.", "Logg inn fra enheten din.", "Log ind fra din enhed."], "Our plans": ["Nos offres", "Onze abonnementen", "Unsere Tarife", "Τα πακέτα μας", "Våra abonnemang", "Våre abonnementer", "Vores abonnementer"], "Tap a duration to see what’s included.": ["Touchez une durée pour voir ce qui est inclus.", "Tik op een looptijd om te zien wat erbij zit.", "Tippen Sie auf eine Laufzeit, um die Leistungen zu sehen.", "Πατήστε μια διάρκεια για να δείτε τι περιλαμβάνεται.", "Tryck på en period för att se vad som ingår.", "Trykk på en varighet for å se hva som er inkludert.", "Tryk på en varighed for at se, hvad der er inkluderet."], "month": ["mois", "maand", "Monat", "μήνας", "månad", "måned", "måned"], "months": ["mois", "maanden", "Monate", "μήνες", "månader", "måneder", "måneder"], "/month": ["/mois", "/maand", "/Monat", "/μήνα", "/månad", "/måned", "/måned"], "Total": ["Total", "Totaal", "Gesamt", "Σύνολο", "Totalt", "Totalt", "I alt"], "Popular plan": ["Offre populaire", "Populair abonnement", "Beliebter Tarif", "Δημοφιλές πακέτο", "Populärt abonnemang", "Populært abonnement", "Populært abonnement"], "Best value": ["Meilleur rapport qualité-prix", "Beste waarde", "Bestes Preis-Leistungs-Verhältnis", "Καλύτερη αξία", "Bäst värde", "Beste verdi", "Bedste værdi"], "{x} subscription": ["Abonnement {x}", "Abonnement van {x}", "Abonnement: {x}", "Συνδρομή {x}", "Abonnemang på {x}", "Abonnement på {x}", "Abonnement på {x}"], "POPULAR": ["POPULAIRE", "POPULAIR", "BELIEBT", "ΔΗΜΟΦΙΛΕΣ", "POPULÄR", "POPULÆR", "POPULÆR"], "BEST VALUE": ["MEILLEURE OFFRE", "BESTE KEUZE", "BESTER PREIS", "ΚΑΛΥΤΕΡΗ ΑΞΙΑ", "BÄSTA VÄRDE", "BESTE VERDI", "BEDSTE VÆRDI"], "Get started": ["Commencer", "Aan de slag", "Jetzt starten", "Ξεκινήστε", "Kom igång", "Kom i gang", "Kom i gang"], "Free trial": ["Essai gratuit", "Gratis proefperiode", "Kostenlose Testphase", "Δωρεάν δοκιμή", "Gratis provperiod", "Gratis prøveperiode", "Gratis prøveperiode"], "What’s included": ["Ce qui est inclus", "Wat is inbegrepen", "Das ist enthalten", "Τι περιλαμβάνεται", "Vad som ingår", "Hva som er inkludert", "Hvad der er inkluderet"], "160,000+ movies & series (VOD)": ["Plus de 160 000 films et séries (VOD)", "160.000+ films en series (VOD)", "Über 160.000 Filme und Serien (VOD)", "160.000+ ταινίες και σειρές (VOD)", "160 000+ filmer och serier (VOD)", "160 000+ filmer og serier (VOD)", "160.000+ film og serier (VOD)"], "Instant activation!": ["Activation instantanée !", "Directe activering!", "Sofortige Aktivierung!", "Άμεση ενεργοποίηση!", "Omedelbar aktivering!", "Umiddelbar aktivering!", "Øjeblikkelig aktivering!"], "Watch live channels": ["Regardez les chaînes en direct", "Kijk live zenders", "Live-Sender ansehen", "Δείτε ζωντανά κανάλια", "Titta på livekanaler", "Se direktesendte kanaler", "Se live-kanaler"], "Fast & stable": ["Rapide et stable", "Snel en stabiel", "Schnell und stabil", "Γρήγορο και σταθερό", "Snabbt och stabilt", "Raskt og stabilt", "Hurtigt og stabilt"], "Server always available": ["Serveur toujours disponible", "Server altijd beschikbaar", "Server immer verfügbar", "Διακομιστής πάντα διαθέσιμος", "Servern alltid tillgänglig", "Serveren alltid tilgjengelig", "Serveren altid tilgængelig"], "4K, UHD, FHD, HD channels": ["Chaînes 4K, UHD, FHD, HD", "4K-, UHD-, FHD-, HD-zenders", "4K-, UHD-, FHD-, HD-Sender", "Κανάλια 4K, UHD, FHD, HD", "4K-, UHD-, FHD-, HD-kanaler", "4K-, UHD-, FHD-, HD-kanaler", "4K-, UHD-, FHD-, HD-kanaler"], "Works on all devices": ["Fonctionne sur tous les appareils", "Werkt op alle apparaten", "Funktioniert auf allen Geräten", "Λειτουργεί σε όλες τις συσκευές", "Fungerar på alla enheter", "Fungerer på alle enheter", "Virker på alle enheder"], "24/7 chat support": ["Assistance par chat 24h/24 et 7j/7", "24/7 chatondersteuning", "24/7-Chat-Support", "Υποστήριξη συνομιλίας 24/7", "Chattsupport dygnet runt", "Chattestøtte hele døgnet", "Chatsupport døgnet rundt"], "{n}-day money-back guarantee": ["Garantie de remboursement de {n} jours", "{n} dagen geld-terug-garantie", "{n}-Tage-Geld-zurück-Garantie", "Εγγύηση επιστροφής χρημάτων {n} ημερών", "{n} dagars pengarna-tillbaka-garanti", "{n} dagers pengene-tilbake-garanti", "{n} dages pengene-tilbage-garanti"], "Real words from real customers.": ["Des avis authentiques de vrais clients.", "Echte woorden van echte klanten.", "Echte Worte von echten Kunden.", "Αληθινά λόγια από πραγματικούς πελάτες.", "Äkta ord från riktiga kunder.", "Ekte ord fra ekte kunder.", "Ægte ord fra rigtige kunder."], "Want to know more before you decide?": ["Envie d’en savoir plus avant de vous décider ?", "Wil je meer weten voordat je beslist?", "Möchten Sie vor der Entscheidung mehr wissen?", "Θέλετε να μάθετε περισσότερα πριν αποφασίσετε;", "Vill du veta mer innan du bestämmer dig?", "Vil du vite mer før du bestemmer deg?", "Vil du vide mere, før du beslutter dig?"], "Ask us on WhatsApp": ["Écrivez-nous sur WhatsApp", "Vraag het ons via WhatsApp", "Fragen Sie uns per WhatsApp", "Ρωτήστε μας στο WhatsApp", "Fråga oss på WhatsApp", "Spør oss på WhatsApp", "Spørg os på WhatsApp"], "Ready to start?": ["Prêt à commencer ?", "Klaar om te beginnen?", "Bereit loszulegen?", "Έτοιμοι να ξεκινήσετε;", "Redo att börja?", "Klar til å starte?", "Klar til at starte?"], "Questions before you choose? Our team replies on WhatsApp.": ["Des questions avant de choisir ? Notre équipe répond sur WhatsApp.", "Vragen voordat je kiest? Ons team antwoordt via WhatsApp.", "Fragen vor der Wahl? Unser Team antwortet per WhatsApp.", "Ερωτήσεις πριν επιλέξετε; Η ομάδα μας απαντά στο WhatsApp.", "Frågor innan du väljer? Vårt team svarar på WhatsApp.", "Spørsmål før du velger? Teamet vårt svarer på WhatsApp.", "Spørgsmål før du vælger? Vores team svarer på WhatsApp."], "Contact Elviro Tv": ["Contacter Elviro Tv", "Neem contact op met Elviro Tv", "Elviro Tv kontaktieren", "Επικοινωνήστε με το Elviro Tv", "Kontakta Elviro Tv", "Kontakt Elviro Tv", "Kontakt Elviro Tv"], "© 2026 Elviro Tv. All rights reserved.": ["© 2026 Elviro Tv. Tous droits réservés.", "© 2026 Elviro Tv. Alle rechten voorbehouden.", "© 2026 Elviro Tv. Alle Rechte vorbehalten.", "© 2026 Elviro Tv. Με επιφύλαξη παντός δικαιώματος.", "© 2026 Elviro Tv. Alla rättigheter förbehållna.", "© 2026 Elviro Tv. Alle rettigheter forbeholdt.", "© 2026 Elviro Tv. Alle rettigheder forbeholdes."]};
+var HEADS=["Ce que disent <span class=\"gradient\">nos clients</span>", "Wat <span class=\"gradient\">onze klanten</span> zeggen", "Das sagen <span class=\"gradient\">unsere Kunden</span>", "Τι λένε <span class=\"gradient\">οι πελάτες μας</span>", "Vad <span class=\"gradient\">våra kunder</span> säger", "Hva <span class=\"gradient\">kundene våre</span> sier", "Hvad <span class=\"gradient\">vores kunder</span> siger"];
+var LI={fr:0,nl:1,de:2,el:3,sv:4,no:5,da:6},LANG='en';
+try{var _l=localStorage.getItem('elviroLang');if(_l&&LI[_l]!==undefined)LANG=_l}catch(e){}
+function T(k){var i=LI[LANG];return(i===undefined||!TR[k])?k:TR[k][i]}
+function applyLang(code){
+  LANG=LI[code]===undefined?'en':code;
+  document.documentElement.lang=LANG;
+  var skip='#chatsTitle,#ddLang,#ddCur,#packs,#detail,#rv,.marq,.brand,script,style,noscript';
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,list=[];
+  while(n=w.nextNode())list.push(n);
+  list.forEach(function(n){
+    var pe=n.parentElement;if(!pe||pe.closest(skip))return;
+    if(n.__o===undefined)n.__o=n.nodeValue;
+    var t=n.__o.trim();if(!t||!TR[t])return;
+    n.nodeValue=n.__o.replace(t,T(t));
+  });
+  var h2=document.getElementById('chatsTitle');var H2=["Écoutez nos clients <span class=\"g\">satisfaits</span>", "Hoor onze <span class=\"g\">tevreden</span> klanten", "Hören Sie unsere <span class=\"g\">zufriedenen</span> Kunden", "Ακούστε τους <span class=\"g\">ικανοποιημένους</span> πελάτες μας", "Hör våra <span class=\"g\">nöjda</span> kunder", "Hør våre <span class=\"g\">fornøyde</span> kunder", "Hør vores <span class=\"g\">tilfredse</span> kunder"];if(h2)h2.innerHTML=LI[LANG]===undefined?'Hear our <span class="g">Satisfied</span> Customers':H2[LI[LANG]];
+  var h=document.getElementById('avisTitle');
+  if(h)h.innerHTML=LI[LANG]===undefined?'What <span class="gradient">our customers</span> say':HEADS[LI[LANG]];
+  document.title='Elviro Tv | '+T('Watch. Anywhere.');
+  window.dispatchEvent(new CustomEvent('elvirolang'));
+}
+</script>
+<script>
+(function(){
+var P=[{m:1,p:15},{m:3,p:25},{m:6,p:35,f:'POPULAR'},{m:12,p:59},{m:24,p:89,f:'BEST VALUE'}];
+var G={1:14,3:30,6:30,12:30,24:30};var CUR='GBP',RATE=1.15;try{if(localStorage.getItem('elviroCur')==='EUR')CUR='EUR'}catch(e){}
+function S(){return CUR==='EUR'?'€':'£'}function c(n){return CUR==='EUR'?n*RATE:n}
+var base=P[0].p,box=document.getElementById('packs');
+function fmt(n){return n.toFixed(2)}
+function labEn(m){return m+(m>1?' months':' month')}
+function lab(m){return m+' '+T(m>1?'months':'month')}
+function save(x){return Math.round((1-x.p/(base*x.m))*100)}
+function draw(){
+  var h='';
+  P.forEach(function(x){
+    var sv=save(x);
+    var msg=encodeURIComponent('Hello Elviro Tv, I would like to start a free trial (interested in the '+labEn(x.m)+' plan).');
+    h+='<div class="plx" role="listitem"><div class="pack">'
+     +(x.f?'<span class="pk-flag">'+T(x.f)+'</span>':'')
+     +'<span class="pk-name">'+lab(x.m)+'</span>'
+     +(sv>0?'<span class="pk-save">-'+sv+'%</span>':'')
+     +'<span class="pk-price"><sup>'+S()+'</sup>'+fmt(c(x.p)/x.m)+'<small>'+T('/mo')+'</small></span>'
+     +'<span class="pk-m">'+T('Total')+' '+S()+fmt(c(x.p))+'</span></div>'
+     +'<div class="detail">'
+     +'<a class="btn trial" href="https://wa.me/447846521616?text='+msg+'" target="_blank" rel="noopener">'+T('Start your free trial')+'</a>'
+     +'<div class="inc">'+T('What’s included')+'</div><ul>'
+     +['Free trial','160,000+ movies & series (VOD)','Instant activation!','Watch live channels','Fast & stable','Server always available','4K, UHD, FHD, HD channels','Works on all devices','24/7 chat support'].map(function(k){return'<li>'+T(k).replace(/&/g,'&amp;')+'</li>'}).join('')
+     +'<li>'+T('{n}-day money-back guarantee').replace('{n}',G[x.m])+'</li></ul></div></div>';
+  });
+  box.innerHTML=h;
+}
+window.addEventListener('elvirolang',function(){draw()});
+window.addEventListener('elvirocur',function(e){CUR=e.detail==='EUR'?'EUR':'GBP';draw()});
+draw();
+})();
+</script>
+<script>
+(function(){
+var m=document.querySelector('.marq'),t=m&&m.querySelector('.track');
+if(!m)return;
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var auto=!reduce,visible=true,pos=0,tmr,last=0,SPEED=38;
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting},{threshold:0}).observe(m)}
+function half(){return t.scrollWidth/2}
+function hold(){auto=false;clearTimeout(tmr)}
+function release(d){clearTimeout(tmr);if(reduce)return;tmr=setTimeout(function(){pos=m.scrollLeft;auto=true},d||1800)}
+function tick(ts){
+  if(auto&&visible&&!document.hidden){
+    var dt=last?Math.min(ts-last,50):16;
+    pos+=SPEED*dt/1000;
+    var h=half();if(pos>=h)pos-=h;
+    m.scrollLeft=pos;
+  }
+  last=ts;requestAnimationFrame(tick);
+}
+m.addEventListener('scroll',function(){
+  if(auto||reduce)return;
+  var h=half();
+  if(m.scrollLeft>=h)m.scrollLeft-=h;
+  else if(m.scrollLeft<=0)m.scrollLeft+=h;
+  pos=m.scrollLeft;release();
+},{passive:true});
+m.addEventListener('touchstart',hold,{passive:true});
+m.addEventListener('touchend',function(){release(2200)},{passive:true});
+m.addEventListener('wheel',function(){hold();release()},{passive:true});
+m.addEventListener('mouseenter',hold);
+m.addEventListener('mouseleave',function(){release(800)});
+var down=false,sx=0,sl=0;
+m.addEventListener('pointerdown',function(e){
+  if(e.pointerType!=='mouse')return;
+  down=true;sx=e.clientX;sl=m.scrollLeft;hold();m.classList.add('drag');m.setPointerCapture(e.pointerId);
+});
+m.addEventListener('pointermove',function(e){if(down)m.scrollLeft=sl-(e.clientX-sx)});
+function up(){if(!down)return;down=false;m.classList.remove('drag');release(1200)}
+m.addEventListener('pointerup',up);m.addEventListener('pointercancel',up);
+if(!reduce)requestAnimationFrame(tick);
+})();
+</script>
+<script>
+(function(){
+var AVIS=[
+ {note:5,nom:'David',genre:'m',photo:'assets/img-9fa2658a.jpg',ville:'',titre:'The best choice!',date:'',texte:'I enjoy my favourite channels without interruption. I highly recommend this service to everyone!'},
+ {note:5,nom:'Mark',genre:'m',photo:'assets/img-3d7f260d.jpg',ville:'',titre:'Really worth it',date:'',texte:'For the price, I find the service very interesting. Movies and matches play without any problem at my place.'},
+ {note:5,nom:'Claire',genre:'f',photo:'assets/img-f7de492d.jpg',ville:'',titre:'A really good find',date:'',texte:'I was looking for a service that is simple to use with lots of channels. I found exactly what I needed!'},
+ {note:5,nom:'Lucas',genre:'m',photo:'assets/img-79791d31.jpg',ville:'',titre:'Honestly, nothing to complain about!',date:'',texte:'At first I was a little hesitant, but after a few days of use I am really satisfied. Everything works very well.'}
+];
+var box=document.getElementById('rv');if(!box)return;
+var COL=['#ee8130','#2c5282','#3f8450','#8057ff','#e0457b','#0a93a8'];
+var STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.9z"/></svg>';
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function initials(n){
+  var w=n.replace(/[\[\]().]/g,' ').trim().split(/\s+/).filter(Boolean);
+  if(!w.length)return '?';
+  return (w[0].charAt(0)+(w[1]?w[1].charAt(0):'')).toUpperCase();
+}
+function color(n){var h=0;for(var i=0;i<n.length;i++)h+=n.charCodeAt(i);return COL[h%COL.length]}
+function face(a){
+ var h=0,n=a.nom;for(var i=0;i<n.length;i++)h+=n.charCodeAt(i)*(i+3);
+ var SK=['#f2c9a5','#e0ac82','#c68a62','#9a643f'],HR=['#2b2118','#4a3224','#1d1d1f','#6b4a2e'],BG=['#cfe3ff','#d8ccff','#c9f0e6','#ffe1c9','#ffd0dc'],SH=['#2878ff','#8057ff','#0a93a8','#e0457b','#f5a524'];
+ var sk=SK[h%4],hr=HR[(h>>2)%4],bg=BG[h%5],sh=SH[(h>>1)%5],f=a.genre==='f';
+ return '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="'+bg+'"/>'
+ +(f?'<path d="M14 22c0-8 4-12 10-12s10 4 10 12v10c0 3-2 4-4 4H18c-2 0-4-1-4-4z" fill="'+hr+'"/>':'')
+ +'<path d="M8 48c0-9 7-14 16-14s16 5 16 14z" fill="'+sh+'"/><rect x="21" y="28" width="6" height="8" fill="'+sk+'"/><circle cx="24" cy="21" r="8.5" fill="'+sk+'"/>'
+ +(f?'<path d="M15.5 19c1.5-5 5-7 8.5-7s7 2 8.5 7c-3-1.5-5-3-8.5-3s-5.5 1.5-8.5 3z" fill="'+hr+'"/>':'<path d="M15.5 20c0-6 3.5-9.5 8.5-9.5s8.5 3.5 8.5 9.5c-1.5-3-4-4.5-8.5-4.5s-7 1.5-8.5 4.5z" fill="'+hr+'"/>')
+ +'<circle cx="21" cy="21.5" r=".9" fill="#2b2118"/><circle cx="27" cy="21.5" r=".9" fill="#2b2118"/><path d="M20.5 25q3.5 2.8 7 0" stroke="#7a4a35" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>';
+}
+AVIS.forEach(function(a){
+  var c=el('article','rc'),top=el('div','rc-top'),st=el('div','stars');
+  st.setAttribute('role','img');st.setAttribute('aria-label',a.note+' out of 5 stars');
+  for(var i=1;i<=5;i++){var s=el('span','st'+(i<=a.note?' on':''));s.innerHTML=STAR;st.appendChild(s)}
+  top.appendChild(st);if(a.date)top.appendChild(el('span','rc-date',a.date));
+  c.appendChild(top);
+  if(a.titre)c.appendChild(el('h3',null,a.titre));
+  c.appendChild(el('p','q','\u201c'+a.texte+'\u201d'));
+  var f=el('div','rc-foot'),av=el('span','av',(a.photo||a.genre)?'':initials(a.nom)),w=el('div','who');
+  av.style.background=color(a.nom);av.setAttribute('aria-hidden','true');
+  if(a.photo){var im=document.createElement('img');im.src=a.photo;im.alt='';im.decoding='async';av.appendChild(im)}else if(a.genre){av.innerHTML=face(a)}
+  w.appendChild(el('b',null,a.nom));if(a.ville)w.appendChild(el('small',null,a.ville));
+  f.appendChild(av);f.appendChild(w);c.appendChild(f);
+  box.appendChild(c);
+});
+var down=false,sx=0,sl=0;
+box.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;sx=e.clientX;sl=box.scrollLeft;box.classList.add('drag');box.setPointerCapture(e.pointerId)});
+box.addEventListener('pointermove',function(e){if(down)box.scrollLeft=sl-(e.clientX-sx)});
+function up(){if(!down)return;down=false;box.classList.remove('drag')}
+box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+})();
+</script>
+<script>
+(function(){
+var dds=[].slice.call(document.querySelectorAll('.dd'));
+function closeAll(except){dds.forEach(function(d){if(d===except)return;d.querySelector('.dd-menu').hidden=true;d.querySelector('.dd-btn').setAttribute('aria-expanded','false')})}
+dds.forEach(function(d){
+  var b=d.querySelector('.dd-btn'),m=d.querySelector('.dd-menu');
+  b.addEventListener('click',function(e){e.stopPropagation();var open=m.hidden;closeAll(d);m.hidden=!open;b.setAttribute('aria-expanded',String(open))});
+  m.addEventListener('click',function(e){e.stopPropagation()});
+});
+var ld=document.getElementById('ddLang');
+ld.querySelector('.dd-menu').addEventListener('click',function(e){
+  var i=e.target.closest('.dd-item');if(!i)return;
+  var v=i.getAttribute('data-lang');
+  [].forEach.call(ld.querySelectorAll('.dd-item'),function(x){x.setAttribute('aria-checked',String(x===i))});
+  try{localStorage.setItem('elviroLang',v)}catch(x){}
+  applyLang(v);closeAll();
+});
+(function(){[].forEach.call(ld.querySelectorAll('.dd-item'),function(x){x.setAttribute('aria-checked',String(x.getAttribute('data-lang')===LANG))});if(LANG!=='en')applyLang(LANG)})();
+document.addEventListener('click',function(){closeAll()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll()});
+var cd=document.getElementById('ddCur'),sym=document.getElementById('curSym');
+function setCur(v){
+  sym.textContent=v==='EUR'?'€':'£';
+  [].forEach.call(cd.querySelectorAll('.dd-item'),function(i){i.setAttribute('aria-checked',String(i.getAttribute('data-cur')===v))});
+}
+var saved='GBP';try{if(localStorage.getItem('elviroCur')==='EUR')saved='EUR'}catch(e){}
+setCur(saved);
+cd.querySelector('.dd-menu').addEventListener('click',function(e){
+  var i=e.target.closest('.dd-item');if(!i)return;
+  var v=i.getAttribute('data-cur');setCur(v);
+  try{localStorage.setItem('elviroCur',v)}catch(x){}
+  window.dispatchEvent(new CustomEvent('elvirocur',{detail:v}));closeAll();
+});
+})();
+</script>
+</body>
+</html>
