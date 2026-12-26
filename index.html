@@ -1371,7 +1371,8 @@ footer.site-footer{
         <div class="poster-marquee dir-left" id="featuredMarquee" aria-label="Featured lineup"></div>
         <div class="poster-marquee dir-right" id="newMarquee" aria-label="New arrivals"></div>
       </div>
-      <div class="poster-grid" id="posterGrid" hidden></div>
+      <div class="poster-grid" id="featuredGrid" hidden></div>
+      <div class="poster-grid" id="newGrid" hidden></div>
     </div>
   </section>
 
@@ -1597,8 +1598,10 @@ footer.site-footer{
     var img = document.createElement('img');
     img.src = src;
     img.alt = '';
-    img.loading = 'lazy';
-    img.decoding = 'async';
+    img.width = 184;
+    img.height = 276;
+    img.loading = 'eager';
+    img.decoding = 'auto';
     img.addEventListener('error', function(){
       a.classList.add('no-img');
       img.remove();
@@ -1621,7 +1624,16 @@ footer.site-footer{
   fillMarquee(document.getElementById('newMarquee'), ARRIVALS);
 
   var stack = document.getElementById('marqueeStack');
-  var grid = document.getElementById('posterGrid');
+  var featGrid = document.getElementById('featuredGrid');
+  var newGrid = document.getElementById('newGrid');
+  var built = { featured: false, new: false };
+  function ensureGrid(key, el, items){
+    if(built[key] || !el) return;
+    items.forEach(function(src){ el.appendChild(makePoster(src, false)); });
+    built[key] = true;
+  }
+  ensureGrid('featured', featGrid, FEATURED);
+  ensureGrid('new', newGrid, ARRIVALS);
   var pills = [].slice.call(document.querySelectorAll('.filter-pill'));
   pills.forEach(function(btn){
     btn.addEventListener('click', function(){
@@ -1629,14 +1641,18 @@ footer.site-footer{
       pills.forEach(function(p){ p.setAttribute('aria-pressed', String(p === btn)); });
       if(mode === 'all'){
         stack.hidden = false;
-        grid.hidden = true;
-      } else {
+        featGrid.hidden = true;
+        newGrid.hidden = true;
+      } else if(mode === 'featured'){
+        ensureGrid('featured', featGrid, FEATURED);
         stack.hidden = true;
-        grid.hidden = false;
-        grid.innerHTML = '';
-        (mode === 'featured' ? FEATURED : ARRIVALS).forEach(function(src){
-          grid.appendChild(makePoster(src, false));
-        });
+        featGrid.hidden = false;
+        newGrid.hidden = true;
+      } else {
+        ensureGrid('new', newGrid, ARRIVALS);
+        stack.hidden = true;
+        featGrid.hidden = true;
+        newGrid.hidden = false;
       }
     });
   });
@@ -2284,10 +2300,6 @@ footer.site-footer{
   applyCurrency(CUR);
   applyLanguage(LANG);
 })();
-</script>
-<script type="module">
-  import { inject } from 'https://cdn.jsdelivr.net/npm/@vercel/analytics@1/dist/index.mjs';
-  inject();
 </script>
 </body>
 </html>
